@@ -24,15 +24,25 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Sediakan fail web & konfigurasi Capacitor
+      - name: Sediakan fail web, aset ikon & konfigurasi Capacitor
         run: |
-          mkdir -p www
+          mkdir -p www assets
           cp index.html www/
           [ -f logo.png ] && cp logo.png www/ || true
           [ -f manifest.json ] && cp manifest.json www/ || true
           [ -f sw.js ] && cp sw.js www/ || true
           [ -f icon-192.png ] && cp icon-192.png www/ || true
           [ -f icon-512.png ] && cp icon-512.png www/ || true
+
+          # Pilih sumber ikon untuk @capacitor/assets secara automatik
+          if [ -f assets/logo.png ] || [ -f assets/icon.png ] || [ -f assets/icon-only.png ] || [ -f assets/icon-foreground.png ]; then
+            echo "Menggunakan fail sedia ada dalam folder assets/"
+          elif [ -f icon.png ]; then
+            cp icon.png assets/logo.png
+          elif [ -f logo.png ]; then
+            cp logo.png assets/logo.png
+          fi
+
           cat << 'EOF' > capacitor.config.json
           {
             "appId": "my.ukm.zakat",
@@ -46,6 +56,19 @@ jobs:
           npm init -y
           npm install @capacitor/core@8 @capacitor/cli@8 @capacitor/android@8
           npx cap add android
+
+      - name: Tukar Ikon & Splash Screen APK (jika ada logo)
+        run: |
+          if [ -f assets/logo.png ] || [ -f assets/icon.png ] || [ -f assets/icon-only.png ] || [ -f assets/icon-foreground.png ]; then
+            npm install --no-save @capacitor/assets
+            npx @capacitor/assets generate --android \
+              --iconBackgroundColor '#ffffff' \
+              --iconBackgroundColorDark '#003087' \
+              --splashBackgroundColor '#003087' \
+              --splashBackgroundColorDark '#000034'
+          else
+            echo "Tiada fail logo/ikon ditemui — guna ikon lalai Capacitor."
+          fi
 
       - name: Kompil APK (Debug)
         working-directory: android
