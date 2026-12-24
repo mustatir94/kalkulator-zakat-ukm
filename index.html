@@ -1,0 +1,4182 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalkulator Zakat Selangor 2026 — Tema Zakat UKM</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fon Rasmi Laman Zakat UKM: Poppins (Tajuk) & Inter (Teks/UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ================================================================
+       PALET WARNA RASMI DARI KOD SUMBER https://www.ukm.my/zakat/
+       - Off-canvas / Navy Gelap : #000034
+       - Accent UKM Royal Blue   : #003087 (--wp--preset--color--accent)
+       - Button / Slider Indigo  : #263B97 (hover #1d2d75)
+       - Primary Bright Blue     : #007bff (--wp--preset--color--primary)
+       - Link Hover Blue         : #0056b3 (--wp--preset--color--link-hover)
+       - UKM Gradient            : linear-gradient(135deg, #003087 0%, #007bff 100%)
+       - Warning / Amber         : #ffc107 (--wp--preset--color--warning)
+       - Danger / Red            : #dc3545 (--wp--preset--color--danger)
+       - Success / Green         : #28a745 (--wp--preset--color--success)
+       - Secondary / Muted       : #6c757d (--wp--preset--color--secondary)
+       - Light Surface           : #f8f9fa (--wp--preset--color--light)
+       - Background              : #f0f0f0 (--wp--preset--color--background)
+       - Dark / Footer           : #343a40 (--wp--preset--color--dark)
+       - Text                    : #333333 (--wp--preset--color--text)
+    ================================================================ */
+    :root {
+      --ukm-midnight: #000034;
+      --ukm-accent: #003087;
+      --ukm-indigo: #263B97;
+      --ukm-indigo-hover: #1d2d75;
+      --ukm-primary: #007bff;
+      --ukm-primary-hover: #0056b3;
+      --ukm-warning: #ffc107;
+      --ukm-warning-dark: #d9a300;
+      --ukm-danger: #dc3545;
+      --ukm-danger-dark: #b02a37;
+      --ukm-success: #28a745;
+      --ukm-info: #17a2b8;
+      --ukm-secondary: #6c757d;
+      --ukm-light: #f8f9fa;
+      --ukm-dark: #343a40;
+      --ukm-text: #333333;
+      --bg-page: #f0f0f0;
+      --chassis-bg: #e7ecf3;
+      --chassis-border: #c9d3e2;
+      --lcd-bg-top: #cad6c6;
+      --lcd-bg-bot: #aebca9;
+      --card-bg: #ffffff;
+      --card-border: #dce3ee;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--ukm-text);
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .font-heading {
+      font-family: 'Poppins', 'Inter', Helvetica, Arial, sans-serif;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==================== HERO BANNER ZAKAT UKM ==================== */
+    .hero-banner {
+      background:
+        radial-gradient(circle at 92% 14%, rgba(255, 193, 7, 0.16), transparent 34%),
+        radial-gradient(circle at 8% 88%, rgba(0, 123, 255, 0.25), transparent 45%),
+        linear-gradient(135deg, var(--ukm-midnight) 0%, var(--ukm-accent) 48%, var(--ukm-indigo) 78%, var(--ukm-primary) 100%);
+      color: #ffffff;
+      padding: 26px 16px 88px;
+      position: relative;
+      border-bottom: 4px solid var(--ukm-warning);
+      box-shadow: 0 4px 16px rgba(0, 0, 52, 0.18);
+    }
+
+    .hero-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .brand-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .brand-identity {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Bekas logo Zakat Universiti (menyokong logo segi empat & melintang) */
+    .brand-emblem {
+      min-width: 44px;
+      height: 44px;
+      padding: 4px 7px;
+      border-radius: 11px;
+      background: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 3px 10px rgba(0, 0, 52, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    /* Kembali ke gaya lutsinar jika semua pautan imej sandaran gagal dimuatkan */
+    .brand-emblem.is-fallback {
+      width: 42px;
+      min-width: 42px;
+      height: 42px;
+      padding: 0;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: none;
+    }
+
+    .brand-logo-img {
+      height: 100%;
+      width: auto;
+      max-width: 132px;
+      object-fit: contain;
+      display: block;
+    }
+
+    @media (max-width: 480px) {
+      .brand-emblem {
+        height: 40px;
+        min-width: 40px;
+        padding: 3px 6px;
+      }
+
+      .brand-logo-img {
+        max-width: 108px;
+      }
+    }
+
+    .brand-divider {
+      width: 1.5px;
+      height: 28px;
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .hero-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    @media (min-width: 900px) {
+      .hero-layout {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+      }
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(0, 0, 52, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      backdrop-filter: blur(6px);
+      transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .hero-pill.clickable {
+      cursor: pointer;
+      border-color: rgba(255, 193, 7, 0.65);
+    }
+
+    .hero-pill.clickable:hover {
+      background: rgba(0, 0, 52, 0.78);
+      border-color: var(--ukm-warning);
+      transform: translateY(-1px);
+    }
+
+    .hero-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--ukm-warning);
+      box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.26);
+      flex-shrink: 0;
+    }
+
+    /* Suis Bahasa BM / ENG */
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(0, 0, 52, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      backdrop-filter: blur(6px);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.84);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      line-height: 1.3;
+      transition: all 0.14s ease;
+    }
+
+    .lang-btn:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .lang-btn.active {
+      background: var(--ukm-warning);
+      color: var(--ukm-midnight);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+    }
+
+    /* ==================== WORKSPACE & GRID ==================== */
+    .workspace {
+      width: 100%;
+      max-width: 1080px;
+      margin: -60px auto 44px;
+      padding: 0 16px;
+      position: relative;
+      z-index: 2;
+      flex: 1;
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (min-width: 900px) {
+      .workspace-grid {
+        grid-template-columns: minmax(360px, 416px) 1fr;
+        gap: 24px;
+      }
+    }
+
+    /* ==================== KALKULATOR (LEFT COLUMN) ==================== */
+    .calc-chassis {
+      background: linear-gradient(180deg, var(--ukm-light) 0%, var(--chassis-bg) 100%);
+      border: 1.5px solid var(--chassis-border);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow:
+        0 18px 36px rgba(0, 0, 52, 0.11),
+        0 4px 12px rgba(0, 48, 135, 0.06),
+        inset 0 2px 0 rgba(255, 255, 255, 0.92),
+        inset 0 -3px 0 rgba(0, 48, 135, 0.07);
+    }
+
+    .type-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .type-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ukm-midnight);
+      white-space: nowrap;
+    }
+
+    .type-select {
+      flex: 1;
+      min-width: 0;
+      appearance: none;
+      background-color: #ffffff;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23003087' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      border: 2px solid var(--ukm-accent);
+      border-radius: 12px;
+      padding: 10px 36px 10px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ukm-midnight);
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 48, 135, 0.09);
+      outline: none;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .type-select:focus {
+      border-color: var(--ukm-primary);
+      box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.22);
+    }
+
+    .calc-subtitle {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ukm-indigo);
+      margin-bottom: 9px;
+    }
+
+    /* Controls Row (Year + Had Kifayah Toggle) */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .hw-select {
+      appearance: none;
+      background-color: #ffffff;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23003087' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 9px center;
+      border: 1.5px solid #c3cde0;
+      border-radius: 10px;
+      padding: 8px 26px 8px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: var(--ukm-midnight);
+      cursor: pointer;
+      box-shadow: 0 2px 0 rgba(0, 0, 52, 0.07);
+      outline: none;
+    }
+
+    .hw-select:focus {
+      border-color: var(--ukm-primary);
+    }
+
+    .kifayah-toggle-btn {
+      flex: 1;
+      min-width: 170px;
+      min-height: 36px;
+      border: 1.5px solid #c3cde0;
+      background: #ffffff;
+      color: var(--ukm-midnight);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 2px 0 rgba(0, 0, 52, 0.08);
+      transition: all 0.14s ease;
+    }
+
+    .kifayah-toggle-btn:hover {
+      background: #eef4fc;
+      border-color: var(--ukm-indigo);
+    }
+
+    .kifayah-toggle-btn.on {
+      background: linear-gradient(135deg, var(--ukm-accent) 0%, var(--ukm-indigo) 100%);
+      border-color: var(--ukm-indigo-hover);
+      color: #ffffff;
+      box-shadow: 0 2px 0 var(--ukm-midnight);
+    }
+
+    .kifayah-toggle-btn.on:hover {
+      background: linear-gradient(135deg, var(--ukm-indigo-hover) 0%, var(--ukm-accent) 100%);
+    }
+
+    .kifayah-toggle-btn:active {
+      transform: translateY(1px);
+    }
+
+    /* KWSP vs Berpencen Scheme Switch */
+    .scheme-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      background: #edf2f9;
+      border: 1px solid #cbd5e4;
+      border-radius: 10px;
+      padding: 5px 8px;
+    }
+
+    .scheme-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ukm-secondary);
+      white-space: nowrap;
+    }
+
+    .scheme-group {
+      display: inline-flex;
+      gap: 4px;
+      background: #dbe3f0;
+      padding: 3px;
+      border-radius: 8px;
+      flex: 1;
+      max-width: 260px;
+    }
+
+    .scheme-btn {
+      flex: 1;
+      min-height: 30px;
+      border: none;
+      background: transparent;
+      color: var(--ukm-midnight);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      padding: 6px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .scheme-btn:hover {
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .scheme-btn.active {
+      background: var(--ukm-indigo);
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 52, 0.25);
+    }
+
+    .scheme-btn.active.berpencen {
+      background: var(--ukm-midnight);
+      color: var(--ukm-warning);
+    }
+
+    /* Extra Sub-Panels (Emas & Fitrah) */
+    .sub-panel {
+      background: #edf2f9;
+      border: 1px solid #cbd5e4;
+      border-radius: 12px;
+      padding: 9px 10px;
+      margin-bottom: 12px;
+    }
+
+    .sub-seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      background: #dbe3f0;
+      padding: 3px;
+      border-radius: 9px;
+      margin-bottom: 8px;
+    }
+
+    .sub-seg.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+      margin-bottom: 0;
+    }
+
+    .sub-seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--ukm-midnight);
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 7px 6px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .sub-seg-btn.active {
+      background: var(--ukm-indigo);
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 52, 0.2);
+    }
+
+    .mini-input-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ukm-secondary);
+    }
+
+    .mini-input {
+      width: 96px;
+      border: 1.5px solid #c3cde0;
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 5px 8px;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: right;
+      color: var(--ukm-midnight);
+      outline: none;
+    }
+
+    .mini-input:focus {
+      border-color: var(--ukm-primary);
+    }
+
+    /* ==================== SKRIN LCD ==================== */
+    .lcd-screen {
+      background: linear-gradient(180deg, var(--lcd-bg-top) 0%, var(--lcd-bg-bot) 100%);
+      border: 2px solid #8a9b88;
+      border-radius: 14px;
+      padding: 12px 14px 10px;
+      margin-bottom: 13px;
+      box-shadow:
+        inset 0 3px 8px rgba(0, 0, 0, 0.16),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.45);
+      position: relative;
+    }
+
+    .lcd-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .lcd-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .lcd-title-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lcd-title-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #161d14;
+      cursor: default;
+    }
+
+    .lcd-title-btn.clickable {
+      cursor: pointer;
+      padding: 2px 6px;
+      margin: -2px -6px;
+      border-radius: 6px;
+    }
+
+    .lcd-title-btn.clickable:hover {
+      background: rgba(22, 29, 20, 0.1);
+    }
+
+    .lcd-hint {
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(22, 29, 20, 0.74);
+      line-height: 1.3;
+    }
+
+    .lcd-unit {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: rgba(22, 29, 20, 0.8);
+      flex-shrink: 0;
+    }
+
+    .lcd-badge-row {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .lcd-mode-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: var(--ukm-accent);
+      color: #ffffff;
+    }
+
+    .lcd-mode-badge.manual {
+      background: var(--ukm-danger);
+      color: #ffffff;
+    }
+
+    .lcd-mode-badge.berpencen {
+      background: var(--ukm-midnight);
+      color: var(--ukm-warning);
+    }
+
+    .lcd-resync-chip,
+    .lcd-berpencen-chip,
+    .lcd-rate-chip {
+      border-radius: 999px;
+      padding: 2px 7px;
+      font-size: 9px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .lcd-resync-chip {
+      border: 1px solid var(--ukm-accent);
+      background: #ffffff;
+      color: var(--ukm-accent);
+    }
+
+    .lcd-resync-chip:hover {
+      background: var(--ukm-accent);
+      color: #ffffff;
+    }
+
+    .lcd-berpencen-chip {
+      border: 1px solid var(--ukm-midnight);
+      background: #ffffff;
+      color: var(--ukm-midnight);
+    }
+
+    .lcd-berpencen-chip:hover {
+      background: var(--ukm-midnight);
+      color: var(--ukm-warning);
+    }
+
+    .lcd-rate-chip {
+      border: 1px solid #8a6600;
+      background: var(--ukm-warning);
+      color: var(--ukm-midnight);
+    }
+
+    .lcd-rate-chip:hover {
+      background: #ffda57;
+    }
+
+    .lcd-number {
+      font-size: clamp(32px, 7.5vw, 40px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      text-align: right;
+      color: #1c261a;
+      line-height: 1.1;
+      margin: 10px 0 8px;
+      word-break: break-all;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .lcd-footer {
+      border-top: 1px solid rgba(22, 29, 20, 0.18);
+      padding-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: rgba(22, 29, 20, 0.8);
+    }
+
+    /* ==================== PANEL TUKAR PERATUS KWSP ==================== */
+    .kwsp-rate-panel {
+      background: #edf2f9;
+      border: 1.5px solid #cbd5e4;
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 12px;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .kwsp-rate-panel.pulse-highlight {
+      border-color: var(--ukm-primary);
+      box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.55);
+    }
+
+    .kwsp-rate-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ukm-midnight);
+      margin-bottom: 7px;
+    }
+
+    .kwsp-rate-current {
+      color: var(--ukm-indigo);
+      font-weight: 900;
+    }
+
+    .kwsp-rate-presets {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .kwsp-rate-btn {
+      min-height: 36px;
+      border-radius: 8px;
+      border: 1.5px solid #c3cde0;
+      background: #ffffff;
+      color: var(--ukm-midnight);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 2px;
+      cursor: pointer;
+      box-shadow: 0 1px 0 rgba(0, 0, 52, 0.08);
+      transition: all 0.12s ease;
+    }
+
+    .kwsp-rate-btn:hover {
+      border-color: var(--ukm-indigo);
+      color: var(--ukm-indigo);
+    }
+
+    .kwsp-rate-btn.active {
+      background: linear-gradient(180deg, var(--ukm-indigo) 0%, var(--ukm-accent) 100%);
+      border-color: var(--ukm-indigo-hover);
+      color: #ffffff;
+      box-shadow: 0 2px 0 var(--ukm-midnight);
+    }
+
+    .kwsp-rate-btn.zero.active {
+      background: var(--ukm-midnight);
+      border-color: var(--ukm-midnight);
+      color: var(--ukm-warning);
+      box-shadow: 0 2px 0 #00001e;
+    }
+
+    .kwsp-rate-custom {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--ukm-secondary);
+    }
+
+    .kwsp-rate-input {
+      flex: 1;
+      min-width: 0;
+      height: 34px;
+      border: 1.5px solid #c3cde0;
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ukm-midnight);
+      text-align: right;
+      outline: none;
+    }
+
+    .kwsp-rate-input:focus {
+      border-color: var(--ukm-primary);
+    }
+
+    .kwsp-rate-apply {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--ukm-indigo-hover);
+      background: var(--ukm-indigo);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    .kwsp-rate-apply:hover {
+      background: var(--ukm-indigo-hover);
+    }
+
+    /* ==================== TAB KATEGORI ==================== */
+    .tabs-container {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .tabs-row {
+      display: grid;
+      gap: 7px;
+    }
+
+    .tabs-row.cols-1 { grid-template-columns: 1fr; }
+    .tabs-row.cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .tabs-row.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .tabs-row.cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+    .cat-tab {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 6px 4px;
+      border-radius: 10px;
+      border: 1.5px solid #c3cde0;
+      background: linear-gradient(180deg, #ffffff 0%, #eef2f8 100%);
+      color: var(--ukm-midnight);
+      cursor: pointer;
+      box-shadow: 0 2px 0 rgba(0, 0, 52, 0.1);
+      transition: all 0.12s ease;
+      text-align: center;
+    }
+
+    .cat-tab:hover {
+      background: #ffffff;
+      border-color: var(--ukm-indigo);
+    }
+
+    .cat-tab.active {
+      background: linear-gradient(135deg, var(--ukm-accent) 0%, var(--ukm-indigo) 100%);
+      border-color: var(--ukm-indigo-hover);
+      color: #ffffff;
+      box-shadow: 0 2px 0 var(--ukm-midnight), 0 4px 10px rgba(0, 48, 135, 0.28);
+    }
+
+    .cat-tab .t-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+
+    .cat-tab .t-sub {
+      font-size: 8.5px;
+      font-weight: 700;
+      opacity: 0.8;
+      margin-top: 2px;
+      line-height: 1.1;
+    }
+
+    .cat-tab .t-badge {
+      font-size: 8.5px;
+      font-weight: 800;
+      color: var(--ukm-primary-hover);
+      margin-top: 2px;
+      line-height: 1;
+      display: none;
+    }
+
+    .cat-tab.has-val .t-badge {
+      display: block;
+    }
+
+    .cat-tab.active .t-badge {
+      color: var(--ukm-warning);
+    }
+
+    /* ==================== PAD KEKUNCI NOMBOR ==================== */
+    .keypad-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .num-key {
+      height: 50px;
+      border-radius: 11px;
+      border: 1px solid rgba(0, 0, 52, 0.35);
+      background: linear-gradient(180deg, #324a7d 0%, #203460 100%);
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 0 var(--ukm-midnight), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
+      user-select: none;
+    }
+
+    .num-key:hover {
+      filter: brightness(1.09);
+    }
+
+    .num-key:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--ukm-midnight);
+    }
+
+    .num-key.key-func {
+      background: linear-gradient(180deg, #4b5d82 0%, var(--ukm-dark) 100%);
+      font-size: 16px;
+    }
+
+    .num-key.key-clear {
+      background: linear-gradient(180deg, #e04756 0%, var(--ukm-danger) 100%);
+      border-color: var(--ukm-danger-dark);
+      box-shadow: 0 3px 0 #841e29, inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    .num-key.key-clear:active {
+      box-shadow: 0 1px 0 #841e29;
+    }
+
+    .num-key.key-zakat {
+      grid-row: span 2;
+      height: 109px;
+      background: linear-gradient(180deg, #ffd34e 0%, var(--ukm-warning) 100%);
+      border-color: var(--ukm-warning-dark);
+      color: var(--ukm-midnight);
+      box-shadow: 0 3px 0 #9f7700, inset 0 1px 0 rgba(255, 255, 255, 0.68);
+      gap: 2px;
+    }
+
+    .num-key.key-zakat .eq {
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .num-key.key-zakat .lbl {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+    }
+
+    .num-key.key-zakat:active {
+      box-shadow: 0 1px 0 #9f7700;
+    }
+
+    /* ==================== PANEL TANGGUNGAN (HAD KIFAYAH) ==================== */
+    .dependents-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border-top: 1px dashed #c3cde0;
+      padding-top: 12px;
+    }
+
+    .dep-card {
+      background: #edf2f9;
+      border: 1px solid #cbd5e4;
+      border-radius: 11px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .dep-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .dep-label {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--ukm-midnight);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      min-width: 0;
+    }
+
+    .dep-sub {
+      color: var(--ukm-indigo);
+      font-weight: 800;
+    }
+
+    .info-btn {
+      width: 17px;
+      height: 17px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ukm-accent);
+      color: var(--ukm-accent);
+      background: #ffffff;
+      font-size: 9.5px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      padding: 0;
+      line-height: 1;
+    }
+
+    .info-btn:hover {
+      background: var(--ukm-accent);
+      color: #ffffff;
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .step-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      border: 1.5px solid #c3cde0;
+      background: #ffffff;
+      color: var(--ukm-midnight);
+      font-size: 15px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 1px 0 rgba(0, 0, 52, 0.08);
+      transition: background 0.1s ease, border-color 0.1s ease;
+    }
+
+    .step-btn:hover {
+      background: #fff6d6;
+      border-color: var(--ukm-warning-dark);
+    }
+
+    .step-btn:active {
+      transform: translateY(1px);
+    }
+
+    .accordion-toggle {
+      width: 100%;
+      background: #edf2f9;
+      border: 1px solid #cbd5e4;
+      border-radius: 11px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--ukm-midnight);
+    }
+
+    .accordion-toggle:hover {
+      background: #e2eaf6;
+    }
+
+    .extra-dep-body {
+      background: var(--ukm-light);
+      border: 1px solid #d4dde9;
+      border-radius: 11px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* ==================== KAD HASIL & SENARAI (RIGHT COLUMN) ==================== */
+    .result-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 12px 28px rgba(0, 0, 52, 0.07);
+    }
+
+    .res-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .res-eyebrow {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ukm-secondary);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: #edf1f6;
+      color: var(--ukm-secondary);
+    }
+
+    .status-pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: currentColor;
+    }
+
+    .status-pill.wajib {
+      background: rgba(0, 48, 135, 0.1);
+      color: var(--ukm-accent);
+    }
+
+    .status-pill.tak-wajib {
+      background: rgba(40, 167, 69, 0.12);
+      color: #1c7c31;
+    }
+
+    .res-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid #e9eef5;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ukm-text);
+    }
+
+    .res-row.subtle {
+      font-weight: 600;
+      color: var(--ukm-secondary);
+      font-size: 13px;
+    }
+
+    .res-row.deduct-row {
+      color: var(--ukm-secondary);
+      font-weight: 600;
+      font-size: 13px;
+      border-bottom: 1px dashed #d8e0ec;
+    }
+
+    .res-row.deduct-row .val {
+      color: var(--ukm-danger);
+      font-weight: 700;
+    }
+
+    .res-row.total-row {
+      border-top: 2px solid #d5deec;
+      border-bottom: none;
+      margin-top: 4px;
+      padding-top: 10px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ukm-midnight);
+    }
+
+    .kifayah-section-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ukm-accent);
+      margin: 14px 0 4px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #e9eef5;
+    }
+
+    /* Bar Kemajuan Nisab */
+    .nisab-wrap {
+      margin: 18px 0 20px;
+    }
+
+    .nisab-track {
+      position: relative;
+      height: 10px;
+      border-radius: 999px;
+      background: #e6ecf3;
+      overflow: visible;
+    }
+
+    .nisab-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--ukm-accent) 0%, var(--ukm-indigo) 50%, var(--ukm-primary) 100%);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .nisab-fill.below {
+      background: linear-gradient(90deg, #9aa5b1 0%, var(--ukm-secondary) 100%);
+    }
+
+    .nisab-marker {
+      position: absolute;
+      top: -5px;
+      bottom: -5px;
+      width: 2.5px;
+      background: var(--ukm-midnight);
+      border-radius: 2px;
+      transform: translateX(-50%);
+      z-index: 2;
+    }
+
+    .nisab-labels {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ukm-secondary);
+    }
+
+    .nisab-labels .mid {
+      color: var(--ukm-midnight);
+      font-weight: 800;
+    }
+
+    /* Amaun Besar */
+    .big-amount {
+      font-family: 'Poppins', 'Inter', sans-serif;
+      font-size: clamp(34px, 6vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ukm-accent);
+      line-height: 1.08;
+      margin-bottom: 6px;
+      transition: transform 0.16s ease;
+    }
+
+    .big-amount.pulse {
+      transform: scale(1.03);
+    }
+
+    .result-msg {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ukm-text);
+      margin-bottom: 16px;
+      line-height: 1.48;
+    }
+
+    /* ==================== BUTANG PEMBAYARAN & UTILITI ==================== */
+    .btn-billplz {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: center;
+    }
+
+    .btn-billplz.primary {
+      background: linear-gradient(135deg, var(--ukm-indigo) 0%, var(--ukm-accent) 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(38, 59, 151, 0.28);
+      border: 1.5px solid var(--ukm-indigo-hover);
+    }
+
+    .btn-billplz.primary:hover {
+      background: linear-gradient(135deg, var(--ukm-indigo-hover) 0%, var(--ukm-midnight) 100%);
+      transform: translateY(-1px);
+    }
+
+    .btn-billplz.muted {
+      background: #e4e7eb;
+      color: var(--ukm-secondary);
+      border: 1.5px solid #cbd2d9;
+    }
+
+    .btn-billplz.secondary-dark {
+      background: var(--ukm-midnight);
+      color: var(--ukm-warning);
+      border: 1.5px solid var(--ukm-midnight);
+    }
+
+    .btn-billplz.secondary-dark:hover {
+      background: var(--ukm-dark);
+    }
+
+    /* Butang Permohonan Skim Potongan Gaji Zakat UKM */
+    .btn-potongan {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      width: 100%;
+      min-height: 54px;
+      padding: 10px 16px;
+      margin-top: 9px;
+      border-radius: 10px;
+      text-decoration: none;
+      cursor: pointer;
+      text-align: center;
+      background: linear-gradient(180deg, #ffd65c 0%, var(--ukm-warning) 100%);
+      color: var(--ukm-midnight);
+      border: 1.5px solid var(--ukm-warning-dark);
+      box-shadow: 0 4px 12px rgba(217, 163, 0, 0.25);
+      transition: all 0.16s ease;
+    }
+
+    .btn-potongan:hover {
+      background: linear-gradient(180deg, #ffdf7e 0%, #ffca2c 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(217, 163, 0, 0.34);
+    }
+
+    .btn-potongan:active {
+      transform: translateY(0);
+    }
+
+    .btn-potongan.soft {
+      background: #fff9e6;
+      color: var(--ukm-midnight);
+      border: 1.5px dashed var(--ukm-warning-dark);
+      box-shadow: none;
+    }
+
+    .btn-potongan.soft:hover {
+      background: #fff2c6;
+      border-style: solid;
+    }
+
+    .btn-potongan-main {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .btn-potongan-main svg {
+      flex-shrink: 0;
+    }
+
+    .btn-potongan-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(0, 0, 52, 0.78);
+      line-height: 1.2;
+    }
+
+    .btn-potongan.compact {
+      min-height: 44px;
+      margin-top: 8px;
+      padding: 9px 14px;
+    }
+
+    .btn-potongan.compact .btn-potongan-main {
+      font-size: 13px;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .action-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .btn-util {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1.5px solid #d5deec;
+      background: var(--ukm-light);
+      color: var(--ukm-text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.13s ease;
+    }
+
+    .btn-util:hover {
+      background: #ffffff;
+      border-color: var(--ukm-primary);
+      color: var(--ukm-primary-hover);
+    }
+
+    /* ==================== MODAL & TOAST ==================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 52, 0.58);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 52, 0.34);
+      border-top: 5px solid var(--ukm-accent);
+    }
+
+    .toast-wrap {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      pointer-events: none;
+      width: calc(100% - 32px);
+      max-width: 430px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .toast-box {
+      background: var(--ukm-midnight);
+      color: #ffffff;
+      border-left: 4px solid var(--ukm-warning);
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0, 0, 52, 0.3);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast-box.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast-box.warn {
+      border-left-color: var(--ukm-danger);
+    }
+
+    /* ==================== FOOTER RASMI ==================== */
+    .site-footer {
+      background: var(--ukm-dark);
+      color: rgba(255, 255, 255, 0.8);
+      border-top: 3px solid var(--ukm-indigo);
+      margin-top: auto;
+    }
+
+    /* ==================== CETAK RESIT ==================== */
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #receiptModal,
+      #receiptModal #receiptPrintArea,
+      #receiptModal #receiptPrintArea * {
+        visibility: visible !important;
+      }
+      #receiptModal {
+        position: static !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+      #receiptPrintArea {
+        max-width: 100% !important;
+        max-height: none !important;
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header / Hero Banner Rasmi Zakat UKM -->
+  <header class="hero-banner">
+    <div class="hero-inner">
+      <!-- Bar Identiti Zakat Universiti -->
+      <div class="brand-bar">
+        <div class="brand-identity">
+          <div class="brand-emblem">
+            <!-- Imej langsung Google Drive dengan sandaran automatik (thumbnail -> lh3 -> uc -> SVG) -->
+            <img
+              id="brandLogoImg"
+              class="brand-logo-img"
+              src="https://drive.google.com/file/d/1uYajb7C5XqAUzNo23SuJORwvLG7cD8um/view?usp=drive_link"
+              alt="Logo Zakat Universiti UKM"
+              referrerpolicy="no-referrer"
+              loading="eager"
+              onerror="var s=Number(this.dataset.fb||0);var u=['https://lh3.googleusercontent.com/d/1E4dL7f8aPa0W3YiCPOazzE85Zl98J5RP','https://drive.google.com/uc?export=view&id=1E4dL7f8aPa0W3YiCPOazzE85Zl98J5RP'];if(u[s]){this.dataset.fb=s+1;this.src=u[s];}else{this.style.display='none';this.parentElement.classList.add('is-fallback');var f=document.getElementById('brandLogoFallback');if(f)f.style.display='block';}"
+            />
+            <svg id="brandLogoFallback" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="display:none;">
+              <path d="M12 2L4 6v6c0 5.1 3.4 9.7 8 11 4.6-1.3 8-5.9 8-11V6l-8-4z" stroke="#ffc107" stroke-width="1.8" fill="rgba(255,193,7,0.14)"/>
+              <path d="M14.2 8.2a3.8 3.8 0 1 0 1.4 6.2 3.1 3.1 0 1 1-1.4-6.2z" fill="#ffffff"/>
+            </svg>
+          </div>
+          <div class="brand-divider"></div>
+          <div>
+            <div class="font-heading text-sm sm:text-base font-bold tracking-tight text-white leading-tight">Zakat Universiti</div>
+            <div id="brandSubTitle" class="text-[11px] font-medium text-white/80 leading-tight">Tabung Amanah Zakat UKM</div>
+          </div>
+        </div>
+        <a href="https://www.ukm.my/zakat/" target="_blank" rel="noopener noreferrer" class="text-[11.5px] font-semibold text-white/85 hover:text-[#ffc107] transition-colors inline-flex items-center gap-1.5">
+          <span id="portalLinkText">Portal Rasmi Zakat UKM</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </div>
+
+      <!-- Tajuk & Pil Nisab -->
+      <div class="hero-layout">
+        <div class="max-w-2xl">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="inline-block px-2.5 py-0.5 rounded-md text-[10.5px] font-black tracking-widest uppercase bg-[#ffc107] text-[#000034]">UKM</span>
+            <span id="heroEyebrow" class="text-[11.5px] font-extrabold tracking-widest uppercase text-white/90">Kalkulator Zakat Selangor 2026</span>
+          </div>
+          <h1 id="heroHeading" class="font-heading text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white leading-tight">
+            Kira dan Bayar Zakat Selangor
+          </h1>
+          <p id="heroDesc" class="mt-2 text-sm text-white/90 leading-relaxed">
+            Satu kalkulator untuk semua jenis Zakat Lembaga Zakat Selangor. Resit rasmi dihantar melalui emel untuk tuntutan rebat cukai LHDN.
+          </p>
+          <p id="heroCtaHint" class="mt-1.5 text-sm font-bold text-[#ffc107]">
+            Pilih jenis Zakat, taip jumlahnya, tekan ZAKAT, kemudian bayar melalui Billplz UKM.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <button type="button" id="heroNisabBtn" class="hero-pill clickable" title="Klik untuk ubah nilai Nisab">
+            <span class="hero-dot"></span>
+            <span id="heroNisabText">Nisab Julai–Dis 2026 RM38,748</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ffc107" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          </button>
+          <span id="heroRatePill" class="hero-pill">Kadar 2.5%</span>
+          <div id="langToggle" class="lang-toggle" role="group" aria-label="Pilih Bahasa / Select Language">
+            <button type="button" id="langBmBtn" class="lang-btn active" data-lang="ms" aria-pressed="true">BM</button>
+            <button type="button" id="langEngBtn" class="lang-btn" data-lang="en" aria-pressed="false">ENG</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Kandungan Utama -->
+  <main class="workspace">
+    <div class="workspace-grid">
+      <!-- Lajur Kiri: Kalkulator Interaktif -->
+      <section class="calc-chassis" aria-label="Kalkulator Zakat Interaktif">
+        <div class="type-row">
+          <label id="typeLabel" for="jenisZakatSelect" class="type-label">Jenis Zakat:</label>
+          <select id="jenisZakatSelect" class="type-select">
+            <option value="pendapatan">Pendapatan</option>
+            <option value="simpanan">Simpanan</option>
+            <option value="emas">Emas &amp; Perak</option>
+            <option value="kwsp">KWSP</option>
+            <option value="saham">Saham &amp; Pelaburan</option>
+            <option value="perniagaan">Perniagaan</option>
+            <option value="kripto">Kripto</option>
+            <option value="fitrah">Fitrah</option>
+          </select>
+        </div>
+
+        <div id="calcSubtitle" class="calc-subtitle">KALKULATOR ZAKAT PENDAPATAN</div>
+
+        <!-- Kawalan Pendapatan: Tahun + Suis Tolakan Had Kifayah -->
+        <div id="pendapatanControls" class="controls-row">
+          <select id="tahunSelect" class="hw-select" aria-label="Pilih Tahun">
+            <option value="2026" selected>TAHUN 2026</option>
+            <option value="2025">TAHUN 2025</option>
+          </select>
+          <button type="button" id="kifayahToggleBtn" class="kifayah-toggle-btn on" aria-pressed="true">
+            DENGAN TOLAKAN KIFAYAH
+          </button>
+        </div>
+
+        <!-- Suis Skim Caruman: KWSP vs Berpencen -->
+        <div id="kwspSchemeRow" class="scheme-row" role="group" aria-label="Pilih Skim Caruman">
+          <span id="schemeLabel" class="scheme-label">Skim:</span>
+          <div class="scheme-group">
+            <button type="button" id="schemeKwspBtn" class="scheme-btn active" aria-pressed="true">KWSP (11%)</button>
+            <button type="button" id="schemeBerpencenBtn" class="scheme-btn berpencen" aria-pressed="false">Berpencen</button>
+          </div>
+        </div>
+
+        <!-- Panel Emas & Perak -->
+        <div id="emasControls" class="sub-panel hidden">
+          <div class="sub-seg">
+            <button type="button" id="emasDisimpanBtn" class="sub-seg-btn active">Emas Disimpan (85g)</button>
+            <button type="button" id="emasDipakaiBtn" class="sub-seg-btn">Emas Dipakai (Uruf 800g)</button>
+          </div>
+          <div class="mini-input-row mb-1.5">
+            <label id="emasPriceLabel" for="emasPriceInput">Harga Emas Semasa (RM/g)</label>
+            <input type="number" id="emasPriceInput" class="mini-input tabular" min="1" step="1" value="420" />
+          </div>
+          <div class="mini-input-row">
+            <label id="perakPriceLabel" for="perakPriceInput">Harga Perak Semasa (RM/g)</label>
+            <input type="number" id="perakPriceInput" class="mini-input tabular" min="0.1" step="0.1" value="4.8" />
+          </div>
+        </div>
+
+        <!-- Panel Fitrah -->
+        <div id="fitrahControls" class="sub-panel hidden">
+          <div id="fitrahRateTitle" class="text-[10px] font-extrabold uppercase tracking-wider text-[#6c757d] mb-1.5">Kadar Zakat Fitrah Selangor 2026 (seorang)</div>
+          <div class="sub-seg cols-3">
+            <button type="button" class="sub-seg-btn fitrah-rate-btn active" data-rate="8">RM8</button>
+            <button type="button" class="sub-seg-btn fitrah-rate-btn" data-rate="16">RM16</button>
+            <button type="button" class="sub-seg-btn fitrah-rate-btn" data-rate="25">RM25</button>
+          </div>
+          <p id="fitrahRateNote" class="mt-2 text-[10.5px] font-medium text-[#6c757d] leading-snug">
+            RM8 (Beras Super Spesial/Putih Import) • RM16 (Beras Wangi/Pulut/Perang) • RM25 (Basmathi/Jepun/Merah/Hitam)
+          </p>
+        </div>
+
+        <!-- Skrin LCD -->
+        <div class="lcd-screen">
+          <div class="lcd-top">
+            <div class="lcd-title-wrap">
+              <div class="lcd-title-line">
+                <button type="button" id="lcdTitleBtn" class="lcd-title-btn clickable" title="Klik untuk tukar tempoh bulanan / tahunan">
+                  <span id="lcdTitleText">GAJI SEBULAN</span>
+                  <svg id="lcdCaret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <span id="lcdModeBadges" class="lcd-badge-row hidden">
+                  <span id="lcdModeBadge" class="lcd-mode-badge">AUTO 11%</span>
+                  <button type="button" id="lcdRateChip" class="lcd-rate-chip hidden" title="Tukar peratus caruman KWSP">Tukar %</button>
+                  <button type="button" id="lcdResyncBtn" class="lcd-resync-chip hidden" title="Kira semula daripada Gaji">Set 11%</button>
+                  <button type="button" id="lcdBerpencenBtn" class="lcd-berpencen-chip hidden" title="Tetapkan KWSP kepada RM0.00 (Skim Berpencen)">Berpencen</button>
+                </span>
+              </div>
+              <div id="lcdHint" class="lcd-hint">Gaji kasar, upah, elaun, komisen</div>
+            </div>
+            <span id="lcdUnit" class="lcd-unit">RM</span>
+          </div>
+
+          <div id="lcdValue" class="lcd-number tabular">0.00</div>
+
+          <div class="lcd-footer">
+            <span id="lcdFooterLeft" class="tabular">ZAKAT 2026: 0.00</span>
+            <span id="lcdFooterRight">SEDIA</span>
+          </div>
+        </div>
+
+        <!-- Panel Tukar Peratus KWSP (muncul apabila butang KWSP ditekan) -->
+        <div id="kwspRatePanel" class="kwsp-rate-panel hidden" role="group" aria-label="Tukar peratus caruman KWSP">
+          <div class="kwsp-rate-header">
+            <span id="kwspRateHeaderLabel">Tukar Peratus KWSP:</span>
+            <span id="kwspRateCurrentLabel" class="kwsp-rate-current">11% daripada Gaji</span>
+          </div>
+          <div class="kwsp-rate-presets">
+            <button type="button" class="kwsp-rate-btn active" data-rate="11">11%</button>
+            <button type="button" class="kwsp-rate-btn" data-rate="9">9%</button>
+            <button type="button" class="kwsp-rate-btn" data-rate="7">7%</button>
+            <button type="button" class="kwsp-rate-btn" data-rate="5.5">5.5%</button>
+            <button type="button" class="kwsp-rate-btn zero" data-rate="0">0%</button>
+          </div>
+          <div class="kwsp-rate-custom">
+            <label id="kwspCustomRateLabel" for="kwspCustomRateInput">Lain (%):</label>
+            <input type="number" id="kwspCustomRateInput" class="kwsp-rate-input tabular" min="0" max="100" step="any" placeholder="cth: 12" inputmode="decimal" />
+            <button type="button" id="kwspCustomRateApplyBtn" class="kwsp-rate-apply">Tetapkan</button>
+          </div>
+        </div>
+
+        <!-- Tab Kategori Dinamik -->
+        <div id="categoryTabs" class="tabs-container"></div>
+
+        <!-- Pad Kekunci Nombor -->
+        <div class="keypad-grid" role="group" aria-label="Pad kekunci nombor">
+          <button type="button" class="num-key" data-key="7">7</button>
+          <button type="button" class="num-key" data-key="8">8</button>
+          <button type="button" class="num-key" data-key="9">9</button>
+          <button type="button" class="num-key key-func key-clear" data-action="clear" aria-label="Padam semua">C</button>
+
+          <button type="button" class="num-key" data-key="4">4</button>
+          <button type="button" class="num-key" data-key="5">5</button>
+          <button type="button" class="num-key" data-key="6">6</button>
+          <button type="button" class="num-key key-func" data-action="back" aria-label="Padam satu digit">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>
+          </button>
+
+          <button type="button" class="num-key" data-key="1">1</button>
+          <button type="button" class="num-key" data-key="2">2</button>
+          <button type="button" class="num-key" data-key="3">3</button>
+          <button type="button" class="num-key key-zakat" data-action="calc">
+            <span class="eq">=</span>
+            <span class="lbl">ZAKAT</span>
+          </button>
+
+          <button type="button" class="num-key" data-key="00">00</button>
+          <button type="button" class="num-key" data-key="0">0</button>
+          <button type="button" class="num-key" data-key=".">.</button>
+        </div>
+
+        <!-- Panel Tanggungan (Hanya muncul bila Pendapatan + Dengan Tolakan Kifayah) -->
+        <div id="dependentsPanel" class="dependents-panel">
+          <div class="dep-card">
+            <div class="dep-label">
+              <span id="pasanganTitle">Pasangan</span>
+              <span id="pasanganLabel" class="dep-sub">TIADA</span>
+              <button type="button" id="pasanganInfoBtn" class="info-btn" title="Info tolakan pasangan">i</button>
+            </div>
+            <div class="stepper">
+              <button type="button" id="pasanganPrevBtn" class="step-btn" aria-label="Pasangan sebelum">‹</button>
+              <button type="button" id="pasanganNextBtn" class="step-btn" aria-label="Pasangan seterusnya">›</button>
+            </div>
+          </div>
+
+          <div class="dep-grid-2">
+            <div class="dep-card">
+              <div class="dep-label">
+                <span><span id="anak717Title">Anak 7–17</span> ×<span id="anak717Count">0</span></span>
+                <button type="button" id="anak717InfoBtn" class="info-btn" title="Info anak 7-17 tahun">i</button>
+              </div>
+              <div class="stepper">
+                <button type="button" id="anak717Dec" class="step-btn" aria-label="Kurang anak 7 hingga 17">−</button>
+                <button type="button" id="anak717Inc" class="step-btn" aria-label="Tambah anak 7 hingga 17">+</button>
+              </div>
+            </div>
+
+            <div class="dep-card">
+              <div class="dep-label">
+                <span><span id="anak06Title">Anak ≤6</span> ×<span id="anak06Count">0</span></span>
+                <button type="button" id="anak06InfoBtn" class="info-btn" title="Info anak 6 tahun ke bawah">i</button>
+              </div>
+              <div class="stepper">
+                <button type="button" id="anak06Dec" class="step-btn" aria-label="Kurang anak 6 ke bawah">−</button>
+                <button type="button" id="anak06Inc" class="step-btn" aria-label="Tambah anak 6 ke bawah">+</button>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" id="extraDepToggle" class="accordion-toggle" aria-expanded="false">
+            <span class="flex items-center gap-1.5">
+              <span id="extraDepTitle">IPT, OKU, Lain</span>
+              <span id="extraDepSummary" class="text-[#007bff]"></span>
+            </span>
+            <svg id="extraDepChevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="transition:transform 0.16s ease;"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+
+          <div id="extraDepBody" class="extra-dep-body hidden">
+            <div class="flex items-center justify-between gap-2 text-xs font-bold">
+              <span><span id="iptLabel">Tanggungan IPT (RM7,356/thn)</span> ×<span id="iptCount">0</span></span>
+              <div class="stepper">
+                <button type="button" id="iptDec" class="step-btn" aria-label="Kurang IPT">−</button>
+                <button type="button" id="iptInc" class="step-btn" aria-label="Tambah IPT">+</button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 text-xs font-bold">
+              <span><span id="okuLabel">Tanggungan OKU (RM2,964/thn)</span> ×<span id="okuCount">0</span></span>
+              <div class="stepper">
+                <button type="button" id="okuDec" class="step-btn" aria-label="Kurang OKU">−</button>
+                <button type="button" id="okuInc" class="step-btn" aria-label="Tambah OKU">+</button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 text-xs font-bold">
+              <span><span id="kronikLabel">Pesakit Kronik (RM2,916/thn)</span> ×<span id="kronikCount">0</span></span>
+              <div class="stepper">
+                <button type="button" id="kronikDec" class="step-btn" aria-label="Kurang Kronik">−</button>
+                <button type="button" id="kronikInc" class="step-btn" aria-label="Tambah Kronik">+</button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 text-xs font-bold">
+              <span><span id="penjagaanLabel">Penjagaan Anak ≤12 (RM3,960/thn)</span> ×<span id="penjagaanCount">0</span></span>
+              <div class="stepper">
+                <button type="button" id="penjagaanDec" class="step-btn" aria-label="Kurang Penjagaan">−</button>
+                <button type="button" id="penjagaanInc" class="step-btn" aria-label="Tambah Penjagaan">+</button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 text-xs font-bold">
+              <span><span id="dewasaBekerjaLabel">Dewasa Bekerja 18+ (RM4,944/thn)</span> ×<span id="dewasaBekerjaCount">0</span></span>
+              <div class="stepper">
+                <button type="button" id="dewasaBekerjaDec" class="step-btn" aria-label="Kurang Dewasa Bekerja">−</button>
+                <button type="button" id="dewasaBekerjaInc" class="step-btn" aria-label="Tambah Dewasa Bekerja">+</button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 text-xs font-bold">
+              <span><span id="dewasaTakBekerjaLabel">Dewasa Tak Bekerja 18+ (RM2,004/thn)</span> ×<span id="dewasaTakBekerjaCount">0</span></span>
+              <div class="stepper">
+                <button type="button" id="dewasaTakBekerjaDec" class="step-btn" aria-label="Kurang Dewasa Tak Bekerja">−</button>
+                <button type="button" id="dewasaTakBekerjaInc" class="step-btn" aria-label="Tambah Dewasa Tak Bekerja">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Lajur Kanan: Kad Hasil + Senarai Gabungan + Nota -->
+      <div class="flex flex-col gap-5">
+        <section class="result-card" aria-live="polite">
+          <div class="res-header">
+            <div id="resEyebrow" class="res-eyebrow">HASIL KIRAAN ZAKAT PENDAPATAN 2026</div>
+            <span id="statusPill" class="status-pill">
+              <span class="dot"></span>
+              <span id="statusText">Belum Dikira</span>
+            </span>
+          </div>
+
+          <div id="resultBreakdown"></div>
+
+          <div id="nisabBarWrap" class="nisab-wrap">
+            <div class="nisab-track">
+              <div id="nisabBarFill" class="nisab-fill"></div>
+              <div id="nisabBarMarker" class="nisab-marker" style="left: 48.4%;"></div>
+            </div>
+            <div class="nisab-labels tabular">
+              <span>0</span>
+              <span id="nisabBarMarkerText" class="mid">Nisab 38,748</span>
+              <span id="nisabBarMaxLabel">80,000</span>
+            </div>
+          </div>
+
+          <div id="bigZakatAmount" class="big-amount tabular">RM0.00</div>
+          <p id="resultMessage" class="result-msg">Taip gaji anda untuk mula.</p>
+
+          <!-- Pautan Bayaran Rasmi Billplz UKM -->
+          <a id="billplzPayBtn" href="https://catalog.billplz.com/BayarzakatUKM/link/zakatharta2025" target="_blank" rel="noopener noreferrer" class="btn-billplz muted" aria-disabled="true">
+            Kira Zakat Dahulu
+          </a>
+
+          <!-- Pautan Permohonan Skim Potongan Gaji Zakat UKM -->
+          <a id="potonganGajiBtn" href="https://www.ukm.my/pusatislam/skim-potongan-gaji-zakat/" target="_blank" rel="noopener noreferrer" class="btn-potongan soft">
+            <span id="potonganGajiMain" class="btn-potongan-main">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg>
+              <span>Jom Mohon Potongan Gaji</span>
+            </span>
+            <span id="potonganGajiSub" class="btn-potongan-sub">Hanya untuk kakitangan UKM • Borang Pusat Islam UKM</span>
+          </a>
+
+          <!-- Butang Utiliti -->
+          <div class="action-row">
+            <button type="button" id="copyAmountBtn" class="btn-util">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span id="copyAmountText">Salin Amaun</span>
+            </button>
+            <button type="button" id="addToCartBtn" class="btn-util">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span id="addToCartText">Tambah Senarai</span>
+            </button>
+            <button type="button" id="previewReceiptBtn" class="btn-util">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+              <span id="previewReceiptText">Pratonton Resit</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Senarai Gabungan Zakat -->
+        <section id="cartCard" class="result-card hidden" aria-label="Senarai Gabungan Zakat">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <h2 id="cartTitle" class="font-heading text-sm font-bold uppercase tracking-wider text-[#000034]">Senarai Gabungan Zakat</h2>
+              <span id="cartCountBadge" class="inline-flex items-center justify-center px-2 py-0.5 rounded-full text-[11px] font-black bg-[#ffc107] text-[#000034]">0</span>
+            </div>
+            <button type="button" id="cartClearBtn" class="text-xs font-bold text-[#dc3545] hover:underline">Kosongkan</button>
+          </div>
+
+          <div id="cartItemsList" class="divide-y divide-[#e9eef5] mb-4"></div>
+
+          <div class="flex items-center justify-between py-2.5 border-t-2 border-[#d5deec] mb-3.5">
+            <span id="cartTotalLabel" class="text-sm font-extrabold text-[#000034]">Jumlah Keseluruhan</span>
+            <span id="cartTotalAmount" class="font-heading text-2xl font-bold text-[#003087] tabular">RM0.00</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button type="button" id="cartReceiptBtn" class="btn-billplz secondary-dark text-sm">
+              Pratonton Penyata Gabungan
+            </button>
+            <a id="cartPayAllBtn" href="https://catalog.billplz.com/BayarzakatUKM/link/zakatharta2025" target="_blank" rel="noopener noreferrer" class="btn-billplz primary text-sm">
+              Bayar Semua (Billplz)
+            </a>
+          </div>
+        </section>
+
+        <!-- Nota Rujukan & Rebat Cukai -->
+        <section class="rounded-2xl bg-white border border-[#dce3ee] p-4 text-xs text-[#6c757d] leading-relaxed shadow-sm">
+          <div id="notesHeading" class="font-heading font-bold text-[#003087] mb-1.5">Nota Pengiraan &amp; Rebat Cukai</div>
+          <ul id="notesList" class="list-disc pl-4 space-y-1">
+            <li>Kadar Zakat harta/pendapatan di Selangor ialah <strong>2.5%</strong> apabila melebihi kadar Nisab semasa.</li>
+            <li>Pilih <strong>Berpencen (0%)</strong> pada suis Skim jika tiada caruman KWSP, atau klik <strong>KWSP</strong> untuk auto-kira dan tukar peratus caruman (<strong>11%, 9%, 7%, 5.5%, 0%</strong> atau kadar tersuai).</li>
+            <li>Pembayaran melalui pautan rasmi <strong>Billplz BayarZakatUKM</strong> layak mendapat rebat cukai pendapatan LHDN mengikut terma semasa.</li>
+            <li>Borang permohonan <strong>Skim Potongan Gaji (Zakat)</strong> Pusat Islam UKM adalah <strong>hanya untuk kakitangan UKM sahaja</strong>.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer Rasmi -->
+  <footer class="site-footer py-5 px-4">
+    <div class="max-w-[1080px] mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs pb-4 mb-3 border-b border-white/15">
+        <div>
+          <div id="footerBangiTitle" class="font-heading font-bold text-white mb-1">Kaunter Zakat UKM (Bangi)</div>
+          <p class="leading-relaxed text-white/75">Aras 1, Masjid UKM, Universiti Kebangsaan Malaysia, 43600 Bangi, Selangor Darul Ehsan.</p>
+        </div>
+        <div>
+          <div id="footerKklTitle" class="font-heading font-bold text-white mb-1">Unit Zakat UKM Cawangan KKL</div>
+          <p class="leading-relaxed text-white/75">Aras 1, Blok Klinikal, HCTM UKM, Jalan Yaacob Latif, 56000 Cheras, W.P. Kuala Lumpur.</p>
+        </div>
+        <div>
+          <div id="footerContactTitle" class="font-heading font-bold text-white mb-1">Hubungi Kami</div>
+          <p class="text-white/75">Tel: 03-8921 4225 (Bangi) • 03-9145 6526 (KKL)</p>
+          <p class="text-white/75 mt-0.5"><span id="footerEmailLabel">Emel</span>: <a href="mailto:infozakat@ukm.edu.my" class="text-[#ffc107] hover:underline">infozakat@ukm.edu.my</a></p>
+        </div>
+      </div>
+      <div id="footerCopyright" class="text-center md:text-left text-[11.5px] text-white/75">
+        Hak Cipta Terpelihara &copy; 2026 <strong class="text-white">Universiti Kebangsaan Malaysia</strong> • Bahagian Zakat, Pusat Islam UKM.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal: Tetapan Nisab -->
+  <div id="nisabModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="nisabModalTitle">
+    <div class="modal-card">
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="nisabModalTitle" class="font-heading text-base font-bold text-[#000034]">Tetapan Kadar Nisab Semasa</h3>
+        <button type="button" id="nisabModalClose" class="w-8 h-8 rounded-full bg-[#eef2f8] font-black text-[#000034] hover:bg-[#dce4f0]" aria-label="Tutup">×</button>
+      </div>
+      <p id="nisabModalDesc" class="text-xs text-[#6c757d] mb-3 leading-relaxed">
+        Ubah nilai Nisab (RM) untuk simulasi atau pilih kadar rasmi Lembaga Zakat Selangor di bawah.
+      </p>
+      <div class="flex gap-2 mb-3">
+        <button type="button" id="nisabPreset2026" class="flex-1 py-2 rounded-lg border border-[#c3cde0] text-xs font-extrabold text-[#000034] hover:border-[#003087] hover:text-[#003087]">2026 (RM38,748)</button>
+        <button type="button" id="nisabPreset2025" class="flex-1 py-2 rounded-lg border border-[#c3cde0] text-xs font-extrabold text-[#000034] hover:border-[#003087] hover:text-[#003087]">2025 (RM35,449)</button>
+      </div>
+      <label id="nisabInputLabel" for="nisabInput" class="block text-xs font-extrabold text-[#000034] mb-1">Nilai Nisab (RM)</label>
+      <input type="number" id="nisabInput" class="w-full rounded-xl border-2 border-[#c3cde0] px-3.5 py-2.5 text-base font-black tabular focus:outline-none focus:border-[#007bff] mb-4" min="1" step="1" />
+      <div class="flex gap-2.5">
+        <button type="button" id="nisabResetBtn" class="flex-1 py-2.5 rounded-xl border border-[#c3cde0] text-xs font-extrabold text-[#000034] hover:bg-[#f0f4fa]">Tetap Semula</button>
+        <button type="button" id="nisabSaveBtn" class="flex-1 py-2.5 rounded-xl bg-[#263B97] text-white text-xs font-extrabold hover:bg-[#1d2d75]">Simpan Nisab</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Info Had Kifayah -->
+  <div id="infoModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+    <div class="modal-card max-w-sm">
+      <div class="flex items-center justify-between mb-2">
+        <h3 id="infoModalTitle" class="font-heading text-sm font-bold text-[#000034]">Info Had Kifayah</h3>
+        <button type="button" id="infoModalClose" class="w-8 h-8 rounded-full bg-[#eef2f8] font-black text-[#000034]" aria-label="Tutup">×</button>
+      </div>
+      <p id="infoModalBody" class="text-xs text-[#6c757d] leading-relaxed"></p>
+    </div>
+  </div>
+
+  <!-- Modal: Sahkan Kosongkan Senarai -->
+  <div id="confirmModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-card max-w-sm">
+      <div class="flex items-center justify-between mb-2">
+        <h3 id="confirmModalTitle" class="font-heading text-base font-bold text-[#000034]">Kosongkan Senarai?</h3>
+        <button type="button" id="confirmModalClose" class="w-8 h-8 rounded-full bg-[#eef2f8] font-black text-[#000034]" aria-label="Tutup">×</button>
+      </div>
+      <p id="confirmModalDesc" class="text-xs text-[#6c757d] mb-4 leading-relaxed">
+        Semua item dalam Senarai Gabungan Zakat akan dipadamkan. Nilai dalam kalkulator utama tetap dikekalkan.
+      </p>
+      <div class="flex gap-2.5">
+        <button type="button" id="confirmCancelBtn" class="flex-1 py-2.5 rounded-xl border border-[#c3cde0] text-xs font-extrabold text-[#000034]">Batal</button>
+        <button type="button" id="confirmOkBtn" class="flex-1 py-2.5 rounded-xl bg-[#dc3545] text-white text-xs font-extrabold hover:bg-[#b02a37]">Ya, Kosongkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Pratonton Resit / Penyata -->
+  <div id="receiptModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="receiptModalTitle">
+    <div class="modal-card max-w-lg" id="receiptPrintArea">
+      <div class="flex items-center justify-between mb-3 no-print">
+        <h3 id="receiptModalTitle" class="font-heading text-base font-bold text-[#000034]">Pratonton Penyata Zakat</h3>
+        <button type="button" id="receiptModalClose" class="w-8 h-8 rounded-full bg-[#eef2f8] font-black text-[#000034]" aria-label="Tutup">×</button>
+      </div>
+      <div id="receiptContent" class="border border-[#dce3ee] rounded-2xl p-4 bg-[#f8f9fa] mb-4"></div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 no-print">
+        <button type="button" id="receiptPrintBtn" class="btn-billplz secondary-dark text-sm">Cetak / Simpan PDF</button>
+        <a id="receiptBillplzBtn" href="https://catalog.billplz.com/BayarzakatUKM/link/zakatharta2025" target="_blank" rel="noopener noreferrer" class="btn-billplz primary text-sm">
+          Teruskan Pembayaran di Billplz
+        </a>
+      </div>
+      <a id="receiptPotonganBtn" href="https://www.ukm.my/pusatislam/skim-potongan-gaji-zakat/" target="_blank" rel="noopener noreferrer" class="btn-potongan compact no-print">
+        <span class="btn-potongan-main">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg>
+          <span id="receiptPotonganText">Mohon Potongan Gaji Bulanan (Kakitangan UKM Sahaja)</span>
+        </span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div class="toast-wrap" aria-live="polite" aria-atomic="true">
+    <div id="toastBox" class="toast-box"></div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // PEMALAR & KADAR RASMI LZS 2025 / 2026
+      // ============================================================
+      const BILLPLZ_URL = 'https://catalog.billplz.com/BayarzakatUKM/link/zakatharta2025';
+      const POTONGAN_GAJI_URL = 'https://www.ukm.my/pusatislam/skim-potongan-gaji-zakat/';
+      const ZAKAT_RATE = 0.025;
+      const GOLD_NISAB_GRAMS = 85;
+      const GOLD_URUF_GRAMS = 800;
+      const SILVER_NISAB_GRAMS = 595;
+
+      const DEFAULT_NISAB = {
+        '2026': 38748,
+        '2025': 35449
+      };
+
+      // Kadar Tahunan Had Kifayah Lembaga Zakat Selangor (12 × kadar bulanan rasmi)
+      const KIFAYAH_RATES = {
+        individu: 14580,          // RM1,215/bln
+        pasanganTakBekerja: 2004, // RM167/bln (tidak bekerja)
+        pasanganBekerja: 4944,    // RM412/bln (bekerja)
+        anak717: 4896,            // RM408/bln
+        anak06: 2100,             // RM175/bln
+        ipt: 7356,                // RM613/bln
+        oku: 2964,                // RM247/bln
+        kronik: 2916,             // RM243/bln
+        penjagaan: 3960,          // RM330/bln
+        dewasaBekerja: 4944,      // RM412/bln
+        dewasaTakBekerja: 2004    // RM167/bln
+      };
+
+      // ============================================================
+      // KAMUS DWIBAHASA (BM & ENG)
+      // ============================================================
+      const I18N = {
+        ms: {
+          pageTitle: 'Kalkulator Zakat UKM 2026',
+          brandSubTitle: 'Tabung Amanah Zakat UKM',
+          portalLinkText: 'Portal Rasmi Zakat UKM',
+          heroEyebrow: yr => `Kalkulator Zakat UKM${yr}`,
+          heroHeading: 'Kira dan Bayar Zakat',
+          heroDesc: 'Satu kalkulator untuk semua jenis zakat. Resit rasmi dihantar melalui emel untuk tuntutan rebat cukai LHDN.',
+          heroCtaHint: 'Pilih jenis Zakat, taip jumlahnya, tekan ZAKAT, kemudian bayar melalui Billplz UKM.',
+          heroNisabText: (yr, nisab) => yr === '2026'
+            ? `Nisab Julai–Dis 2026 ${fmtRMInt(nisab)}`
+            : `Nisab ${yr} ${fmtRMInt(nisab)}`,
+          heroNisabTitle: 'Klik untuk ubah nilai Nisab',
+          heroRatePill: 'Kadar 2.5%',
+          typeLabel: 'Jenis Zakat:',
+          types: {
+            pendapatan: 'Pendapatan',
+            simpanan: 'Simpanan',
+            emas: 'Emas & Perak',
+            kwsp: 'KWSP',
+            saham: 'Saham & Pelaburan',
+            perniagaan: 'Perniagaan',
+            kripto: 'Kripto',
+            fitrah: 'Fitrah'
+          },
+          calcSubtitle: name => `KALKULATOR ZAKAT ${name.toUpperCase()}`,
+          yearOption: yr => `TAHUN ${yr}`,
+          kifayahOn: 'DENGAN TOLAKAN KIFAYAH',
+          kifayahOff: 'TANPA TOLAKAN KIFAYAH',
+          schemeLabel: 'Skim:',
+          schemeKwsp: r => `KWSP (${fmtRate(r)}%)`,
+          schemeBerpencen: 'Berpencen',
+          emasDisimpan: 'Emas Disimpan (85g)',
+          emasDipakai: 'Emas Dipakai (Uruf 800g)',
+          emasPriceLabel: 'Harga Emas Semasa (RM/g)',
+          perakPriceLabel: 'Harga Perak Semasa (RM/g)',
+          fitrahRateTitle: 'Kadar Zakat Fitrah Selangor 2026 (seorang)',
+          fitrahRateNote: 'RM8 (Beras Super Spesial/Putih Import) • RM16 (Beras Wangi/Pulut/Perang) • RM25 (Basmathi/Jepun/Merah/Hitam)',
+          periodMonthly: 'SEBULAN',
+          periodAnnual: 'SETAHUN',
+          periodToggleTitle: 'Klik untuk tukar tempoh bulanan / tahunan',
+          statusReady: 'SEDIA',
+          statusCalculated: 'DIKIRA',
+          lcdFooterLeft: (yr, z) => `ZAKAT ${yr}: ${fmtNum(z)}`,
+          badgeAuto: r => `AUTO ${fmtRate(r)}%`,
+          badgeManual: 'MANUAL',
+          badgeBerpencen: 'BERPENCEN 0%',
+          chipChangeRate: 'Tukar %',
+          chipResync: r => `Set ${fmtRate(r)}%`,
+          chipBerpencen: 'Berpencen',
+          kwspRateHeader: 'Tukar Peratus KWSP:',
+          kwspRateCurrentAuto: r => `${fmtRate(r)}% daripada Gaji`,
+          kwspRateCurrentBerpencen: '0% (Berpencen)',
+          kwspRateCurrentManual: 'Kadar Manual',
+          kwspCustomLabel: 'Lain (%):',
+          kwspCustomPlaceholder: 'cth: 12',
+          kwspCustomApply: 'Tetapkan',
+          unitPax: 'ORANG',
+          tabDefs: {
+            pendapatan: {
+              gaji: { label: 'GAJI', hint: 'Gaji kasar, upah, elaun, komisen' },
+              bonus: { label: 'BONUS', hint: 'Bonus tahunan, tunggakan, ganjaran' },
+              freelance: { label: 'FREELANCE', hint: 'Pendapatan sampingan, projek, konsultansi' },
+              sewaan: { label: 'SEWAAN', hint: 'Hasil sewaan rumah, kenderaan atau premis' },
+              kwsp: {
+                label: 'KWSP',
+                subAuto: r => `Auto ${fmtRate(r)}% gaji`,
+                subBerpencen: 'Berpencen (0%)',
+                subManual: 'Amaun manual',
+                hintAuto: r => `Caruman KWSP automatik (${fmtRate(r)}% daripada Gaji)`,
+                hintBerpencen: 'Skim Berpencen dipilih — caruman KWSP ialah RM0.00',
+                hintManual: 'Nilai KWSP diubah secara manual (tekan Set % untuk auto)'
+              },
+              thaji: { label: 'T.HAJI', sub: 'Simpanan', hint: 'Caruman / simpanan Tabung Haji (tolakan)' }
+            },
+            simpanan: {
+              akaun: { label: 'AKAUN', hint: 'Baki terendah akaun simpanan / semasa (1 haul)' },
+              deposit: { label: 'DEPOSIT', hint: 'Simpanan tetap / Fixed Deposit / Mudharabah' },
+              tabung: { label: 'TABUNG', hint: 'Tabung simpanan lain & tunai di tangan' }
+            },
+            emas: {
+              emas: { label: 'EMAS', hintDisimpan: 'Berat emas disimpan (Nisab 85g)', hintDipakai: 'Berat emas dipakai (Uruf 800g — kira lebihan)' },
+              perak: { label: 'PERAK', hint: 'Berat perak disimpan (Nisab 595g)' }
+            },
+            kwsp: {
+              keluar: { label: 'KELUAR', hint: 'Amaun pengeluaran KWSP (umur 50/55/sebahagian)' },
+              akaun1: { label: 'BAKI LAYAK', hint: 'Baki simpanan yang layak dikeluarkan sepenuhnya' }
+            },
+            saham: {
+              saham: { label: 'SAHAM', hint: 'Nilai semasa pegangan saham patuh syariah' },
+              unit: { label: 'AMANAH', hint: 'Unit amanah / ASB / dana pelaburan Islam' },
+              dividen: { label: 'DIVIDEN', hint: 'Dividen atau keuntungan bersih setahun' }
+            },
+            perniagaan: {
+              aset: { label: 'ASET SEMASA', hint: 'Stok barang niaga, penghutang & aset lancar' },
+              tunai: { label: 'TUNAI/BANK', hint: 'Baki tunai di tangan dan akaun bank perniagaan' },
+              liabiliti: { label: 'LIABILITI', sub: 'Tolakan', hint: 'Hutang perniagaan jangka pendek / pembekal (ditolak)' }
+            },
+            kripto: {
+              spot: { label: 'PEGANGAN', hint: 'Nilai pasaran semasa aset kripto patuh syariah (RM)' },
+              staking: { label: 'UNTUNG', hint: 'Keuntungan dagangan / ganjaran bersih setahun (RM)' }
+            },
+            fitrah: {
+              orang: { label: 'BIL. ORANG', hint: 'Bilangan individu ditanggung termasuk diri sendiri' }
+            }
+          },
+          pasanganTitle: 'Pasangan',
+          pasanganOptions: ['TIADA', 'TIDAK KERJA', 'BEKERJA'],
+          anak717Title: 'Anak 7–17',
+          anak06Title: 'Anak ≤6',
+          extraDepTitle: 'IPT, OKU, Lain',
+          iptLabel: 'Tanggungan IPT (RM7,356/thn)',
+          okuLabel: 'Tanggungan OKU (RM2,964/thn)',
+          kronikLabel: 'Pesakit Kronik (RM2,916/thn)',
+          penjagaanLabel: 'Penjagaan Anak ≤12 (RM3,960/thn)',
+          dewasaBekerjaLabel: 'Dewasa Bekerja 18+ (RM4,944/thn)',
+          dewasaTakBekerjaLabel: 'Dewasa Tak Bekerja 18+ (RM2,004/thn)',
+          infoTitle: 'Info Had Kifayah',
+          infoBody: {
+            pasangan: 'Suami atau isteri yang anda tanggung. Guna anak panah untuk pilih Tiada, Tidak Kerja atau Bekerja. Pasangan bekerja RM4,944 setahun; pasangan tidak bekerja RM2,004 setahun.',
+            anak717: 'Anak berumur 7 hingga 17 tahun yang anda tanggung. RM4,896 setahun bagi setiap anak.',
+            anak06: 'Anak berumur 6 tahun dan ke bawah yang anda tanggung. RM2,100 setahun bagi setiap anak.'
+          },
+          resEyebrow: (name, yr) => `HASIL KIRAAN ZAKAT ${name.toUpperCase()} ${yr}`,
+          statusPending: 'Belum Dikira',
+          statusWajib: 'Wajib Zakat',
+          statusBelow: 'Belum Capai Nisab',
+          rowGrossAnnual: 'Pendapatan Setahun',
+          rowGrossBonus: 'Bonus / Sampingan / Sewa',
+          rowKifayahHeading: 'Penolakan Had Kifayah',
+          rowIndividu: 'Individu',
+          rowPasanganTakBekerja: 'Pasangan (Tidak Bekerja)',
+          rowPasanganBekerja: 'Pasangan (Bekerja)',
+          rowAnak717: n => `Anak 7–17 tahun (×${n})`,
+          rowAnak06: n => `Anak ≤6 tahun (×${n})`,
+          rowIpt: n => `Tanggungan IPT (×${n})`,
+          rowOku: n => `Tanggungan OKU (×${n})`,
+          rowKronik: n => `Pesakit Kronik (×${n})`,
+          rowPenjagaan: n => `Penjagaan Anak ≤12 (×${n})`,
+          rowDewasaBekerja: n => `Dewasa Bekerja 18+ (×${n})`,
+          rowDewasaTakBekerja: n => `Dewasa Tak Bekerja 18+ (×${n})`,
+          rowKwspAuto: r => `Caruman KWSP (${fmtRate(r)}% Gaji)`,
+          rowKwspManual: 'Caruman KWSP (Manual)',
+          rowKwspBerpencen: 'Caruman KWSP (Berpencen)',
+          rowThaji: 'Simpanan Tabung Haji',
+          rowTotalDeduct: 'Jumlah Tolakan',
+          rowNetZakatable: 'Pendapatan Layak Zakat',
+          rowTotalSimpanan: 'Jumlah Baki Simpanan',
+          rowGoldVal: (g, mode) => mode === 'dipakai' ? `Emas Dipakai (${fmtNum(g)}g, Uruf 800g)` : `Emas Disimpan (${fmtNum(g)}g, Nisab 85g)`,
+          rowSilverVal: g => `Perak Disimpan (${fmtNum(g)}g, Nisab 595g)`,
+          rowZakatableVal: 'Nilai Layak Zakat',
+          rowKwspTotal: 'Jumlah Pengeluaran / Baki KWSP',
+          rowSahamTotal: 'Jumlah Nilai Saham & Dividen',
+          rowBizAsset: 'Aset Semasa & Tunai',
+          rowBizLiab: 'Liabiliti Semasa (Tolakan)',
+          rowBizNet: 'Modal Kerja Bersih',
+          rowKriptoTotal: 'Jumlah Nilai Kripto & Untung',
+          rowFitrahPeople: (n, r) => `${n} orang × ${fmtRM(r)}`,
+          rowRateLabel: 'Kadar Zakat',
+          nisabBarLabel: n => `Nisab ${fmtInt(n)}`,
+          msgIdle: {
+            pendapatan: 'Taip gaji anda untuk mula.',
+            simpanan: 'Masukkan jumlah baki simpanan terendah setahun.',
+            emas: 'Masukkan berat emas atau perak (dalam gram).',
+            kwsp: 'Masukkan amaun pengeluaran atau baki KWSP.',
+            saham: 'Masukkan nilai saham, unit amanah atau dividen.',
+            perniagaan: 'Masukkan aset semasa, tunai dan liabiliti perniagaan.',
+            kripto: 'Masukkan nilai pegangan dan keuntungan kripto (RM).',
+            fitrah: 'Masukkan bilangan individu tanggungan (termasuk diri sendiri).'
+          },
+          msgWajib: (z, net, nisab) => `Melebihi Nisab ${fmtRMInt(nisab)} (asas ${fmtRM(net)}). Zakat wajib dibayar ialah ${fmtRM(z)}.`,
+          msgWajibFitrah: (n, r, z) => `Jumlah Zakat Fitrah untuk ${n} orang pada kadar ${fmtRM(r)} seorang ialah ${fmtRM(z)}.`,
+          msgBelow: (short, nisab) => `Masih belum mencapai Nisab ${fmtRMInt(nisab)} (kurang ${fmtRM(short)}). Tidak wajib zakat buat masa ini.`,
+          payDisabled: 'Kira Zakat Dahulu',
+          payNow: z => `Bayar Zakat Sekarang — ${fmtRM(z)}`,
+          payVisit: 'Tidak Wajib • Layari Billplz UKM',
+          potonganIdleMain: 'Jom Mohon Potongan Gaji',
+          potonganIdleSub: 'Hanya untuk kakitangan UKM • Borang Potongan Gaji',
+          potonganCalcMain: m => `Mohon Potongan Gaji — ${fmtRM(m)}/bln`,
+          potonganCalcSub: 'Hanya untuk kakitangan UKM • Bayar konsisten setiap bulan',
+          copyAmount: 'Salin Amaun',
+          addToCart: 'Tambah Senarai',
+          previewReceipt: 'Pratonton Resit',
+          cartTitle: 'Senarai Gabungan Zakat',
+          cartClear: 'Kosongkan',
+          cartTotalLabel: 'Jumlah Keseluruhan',
+          cartReceiptBtn: 'Pratonton Penyata Gabungan',
+          cartPayAllBtn: 'Bayar Semua (Billplz)',
+          notesHeading: 'Nota Pengiraan & Rebat Cukai',
+          notesItems: [
+            'Kadar Zakat harta/pendapatan di Selangor ialah <strong>2.5%</strong> apabila melebihi kadar Nisab semasa.',
+            'Pilih <strong>Berpencen (0%)</strong> pada suis Skim jika tiada caruman KWSP, atau klik <strong>KWSP</strong> untuk auto-kira dan tukar peratus caruman (<strong>11%, 9%, 7%, 5.5%, 0%</strong> atau kadar tersuai).',
+            'Pembayaran melalui pautan rasmi <strong>Billplz BayarZakatUKM</strong> layak mendapat rebat cukai pendapatan LHDN mengikut terma semasa.',
+            'Borang permohonan <strong>Skim Potongan Gaji (Zakat)</strong> Pusat Islam UKM adalah <strong>hanya untuk kakitangan UKM sahaja</strong>.'
+          ],
+          footerBangiTitle: 'Kaunter Zakat UKM',
+          footerKklTitle: 'Bahagian Zakat UKM',
+          footerContactTitle: 'Hubungi Kami',
+          footerEmailLabel: 'Emel',
+          footerCopyright: 'Hak Cipta Terpelihara &copy; 2026 <strong class="text-white">Universiti Kebangsaan Malaysia</strong> • Bahagian Zakat, Pusat Islam UKM.',
+          nisabModalTitle: 'Tetapan Kadar Nisab Semasa',
+          nisabModalDesc: 'Ubah nilai Nisab (RM) untuk simulasi atau pilih kadar rasmi Lembaga Zakat Selangor di bawah.',
+          nisabInputLabel: 'Nilai Nisab (RM)',
+          nisabResetBtn: 'Tetap Semula',
+          nisabSaveBtn: 'Simpan Nisab',
+          confirmTitle: 'Kosongkan Senarai?',
+          confirmDesc: 'Semua item dalam Senarai Gabungan Zakat akan dipadamkan. Nilai dalam kalkulator utama tetap dikekalkan.',
+          confirmCancel: 'Batal',
+          confirmOk: 'Ya, Kosongkan',
+          receiptTitle: 'Pratonton Penyata Zakat',
+          receiptPrint: 'Cetak / Simpan PDF',
+          receiptBillplz: 'Teruskan Pembayaran di Billplz',
+          receiptPotongan: 'Mohon Potongan Gaji Bulanan (Kakitangan UKM Sahaja)',
+          receiptOrg: 'Tabung Amanah Zakat UKM',
+          receiptSub: 'Bahagian Zakat, Pusat Islam UKM • Bangi & KKL',
+          receiptRefLabel: 'No. Rujukan Anggaran',
+          receiptDateLabel: 'Tarikh / Masa',
+          receiptColType: 'Jenis Zakat',
+          receiptColBasis: 'Asas / Catatan',
+          receiptColAmt: 'Amaun (RM)',
+          receiptGrandTotal: 'Jumlah Besar',
+          receiptNote: 'Penyata ini ialah anggaran pengiraan sahaja. Resit rasmi untuk tuntutan rebat cukai LHDN akan dikeluarkan selepas pembayaran disahkan melalui Billplz UKM.',
+          receiptEmpty: 'Tiada amaun zakat wajib untuk dipaparkan lagi.',
+          toastNeedCalcPay: 'Sila masukkan jumlah dan tekan ZAKAT terlebih dahulu.',
+          toastPotonganOpen: m => m > 0
+            ? `Membuka borang Potongan Gaji (hanya untuk kakitangan UKM). Isi ${fmtRM(m)} pada ruangan potongan bulanan.`
+            : 'Membuka borang Skim Potongan Gaji Pusat Islam UKM (hanya untuk kakitangan UKM sahaja).',
+          toastCopied: amt => `Amaun RM${amt} disalin! Sedia ditampal di Billplz UKM.`,
+          toastNoAmount: 'Tiada amaun zakat untuk disalin atau ditambah.',
+          toastAddedCart: (name, z) => `${name} (${fmtRM(z)}) ditambah ke Senarai Gabungan.`,
+          toastCartCleared: 'Senarai Gabungan Zakat telah dikosongkan.',
+          toastCalculated: z => z > 0 ? `Kiraan selesai! Jumlah zakat: ${fmtRM(z)}.` : 'Kiraan selesai. Belum mencapai paras wajib zakat.',
+          toastCleared: 'Nilai medan semasa telah dipadamkan.',
+          toastPeriod: p => `Tempoh ditukar kepada ${p}.`,
+          toastKwspRate: r => r === 0
+            ? 'Skim Berpencen diaktifkan — caruman KWSP ditetapkan kepada RM0.00.'
+            : `Caruman KWSP dikemas kini kepada ${fmtRate(r)}% daripada Gaji.`,
+          toastKwspResync: r => `KWSP diselaraskan semula kepada ${fmtRate(r)}% daripada Gaji.`,
+          toastKwspInvalid: 'Sila masukkan peratus sah antara 0 hingga 100.',
+          toastNisabSaved: n => `Kadar Nisab dikemas kini kepada ${fmtRMInt(n)}.`,
+          toastNisabInvalid: 'Sila masukkan nilai Nisab yang sah (> 0).',
+          toastLangChanged: 'Bahasa ditukar ke Bahasa Melayu.'
+        },
+        en: {
+          pageTitle: 'UKM Zakat Calculator 2026',
+          brandSubTitle: 'UKM Zakat Trust Fund',
+          portalLinkText: 'Official UKM Zakat Portal',
+          heroEyebrow: yr => `Zakat Calculator ${yr}`,
+          heroHeading: 'Calculate and Pay Zakat',
+          heroDesc: 'One calculator for all Zakat categories. Official receipts are emailed for LHDN income tax rebate claims.',
+          heroCtaHint: 'Select a Zakat type, enter the amount, press ZAKAT, then pay via UKM Billplz.',
+          heroNisabText: (yr, nisab) => yr === '2026'
+            ? `Nisab Jul–Dec 2026 ${fmtRMInt(nisab)}`
+            : `Nisab ${yr} ${fmtRMInt(nisab)}`,
+          heroNisabTitle: 'Click to customize Nisab value',
+          heroRatePill: 'Rate 2.5%',
+          typeLabel: 'Zakat Type:',
+          types: {
+            pendapatan: 'Income',
+            simpanan: 'Savings',
+            emas: 'Gold & Silver',
+            kwsp: 'EPF (KWSP)',
+            saham: 'Shares & Investments',
+            perniagaan: 'Business',
+            kripto: 'Crypto',
+            fitrah: 'Fitrah'
+          },
+          calcSubtitle: name => `${name.toUpperCase()} ZAKAT CALCULATOR`,
+          yearOption: yr => `YEAR ${yr}`,
+          kifayahOn: 'WITH HAD KIFAYAH',
+          kifayahOff: 'WITHOUT HAD KIFAYAH',
+          schemeLabel: 'Scheme:',
+          schemeKwsp: r => `EPF (${fmtRate(r)}%)`,
+          schemeBerpencen: 'Pensionable',
+          emasDisimpan: 'Stored Gold (85g)',
+          emasDipakai: 'Worn Gold (Uruf 800g)',
+          emasPriceLabel: 'Current Gold Price (RM/g)',
+          perakPriceLabel: 'Current Silver Price (RM/g)',
+          fitrahRateTitle: 'Selangor Zakat Fitrah Rate 2026 (per person)',
+          fitrahRateNote: 'RM8 (Standard/Imported White Rice) • RM16 (Fragrant/Glutinous/Brown Rice) • RM25 (Basmathi/Japanese/Red/Black)',
+          periodMonthly: 'MONTHLY',
+          periodAnnual: 'ANNUAL',
+          periodToggleTitle: 'Click to toggle monthly / annual period',
+          statusReady: 'READY',
+          statusCalculated: 'CALC',
+          lcdFooterLeft: (yr, z) => `ZAKAT ${yr}: ${fmtNum(z)}`,
+          badgeAuto: r => `AUTO ${fmtRate(r)}%`,
+          badgeManual: 'MANUAL',
+          badgeBerpencen: 'PENSION 0%',
+          chipChangeRate: 'Rate %',
+          chipResync: r => `Set ${fmtRate(r)}%`,
+          chipBerpencen: 'Pensionable',
+          kwspRateHeader: 'Change EPF Percentage:',
+          kwspRateCurrentAuto: r => `${fmtRate(r)}% of Salary`,
+          kwspRateCurrentBerpencen: '0% (Pensionable)',
+          kwspRateCurrentManual: 'Manual Override',
+          kwspCustomLabel: 'Custom (%):',
+          kwspCustomPlaceholder: 'e.g. 12',
+          kwspCustomApply: 'Apply',
+          unitPax: 'PAX',
+          tabDefs: {
+            pendapatan: {
+              gaji: { label: 'SALARY', hint: 'Gross salary, wages, allowances, commission' },
+              bonus: { label: 'BONUS', hint: 'Annual bonus, arrears, gratuity' },
+              freelance: { label: 'FREELANCE', hint: 'Side income, projects, consulting' },
+              sewaan: { label: 'RENTAL', hint: 'House, vehicle, or premises rental income' },
+              kwsp: {
+                label: 'EPF',
+                subAuto: r => `Auto ${fmtRate(r)}% sal.`,
+                subBerpencen: 'Pension (0%)',
+                subManual: 'Manual entry',
+                hintAuto: r => `Automatic EPF deduction (${fmtRate(r)}% of Salary)`,
+                hintBerpencen: 'Pensionable scheme active — EPF deduction is RM0.00',
+                hintManual: 'EPF entered manually (click Set % to auto-sync)'
+              },
+              thaji: { label: 'T.HAJI', sub: 'Savings', hint: 'Tabung Haji deposits / savings (deduction)' }
+            },
+            simpanan: {
+              akaun: { label: 'ACCOUNT', hint: 'Lowest annual savings / current account balance' },
+              deposit: { label: 'DEPOSIT', hint: 'Fixed Deposit / Mudharabah term savings' },
+              tabung: { label: 'OTHER', hint: 'Other savings funds & cash in hand' }
+            },
+            emas: {
+              emas: { label: 'GOLD', hintDisimpan: 'Stored gold weight (Nisab 85g)', hintDipakai: 'Worn gold weight (Uruf 800g — excess only)' },
+              perak: { label: 'SILVER', hint: 'Stored silver weight (Nisab 595g)' }
+            },
+            kwsp: {
+              keluar: { label: 'WITHDRAW', hint: 'EPF withdrawal amount (age 50/55/partial)' },
+              akaun1: { label: 'ELIGIBLE', hint: 'Fully withdrawable balance' }
+            },
+            saham: {
+              saham: { label: 'SHARES', hint: 'Market value of Shariah-compliant shares' },
+              unit: { label: 'TRUSTS', hint: 'Unit trusts / ASB / Islamic investment funds' },
+              dividen: { label: 'DIVIDEND', hint: 'Annual dividends or net capital gains' }
+            },
+            perniagaan: {
+              aset: { label: 'ASSETS', hint: 'Inventory, receivables & current assets' },
+              tunai: { label: 'CASH/BANK', hint: 'Cash in hand and business bank balance' },
+              liabiliti: { label: 'LIABILITIES', sub: 'Deduct', hint: 'Short-term trade debts / payables (deducted)' }
+            },
+            kripto: {
+              spot: { label: 'HOLDINGS', hint: 'Current market value of Shariah crypto assets (RM)' },
+              staking: { label: 'GAINS', hint: 'Net trading gains / rewards for the year (RM)' }
+            },
+            fitrah: {
+              orang: { label: 'PEOPLE', hint: 'Number of dependents including yourself' }
+            }
+          },
+          pasanganTitle: 'Spouse',
+          pasanganOptions: ['NONE', 'NON-WORKING', 'WORKING'],
+          anak717Title: 'Child 7–17',
+          anak06Title: 'Child ≤6',
+          extraDepTitle: 'IPT, OKU, Other',
+          iptLabel: 'University Dep. (RM7,356/yr)',
+          okuLabel: 'OKU Dependent (RM2,964/yr)',
+          kronikLabel: 'Chronic Illness (RM2,916/yr)',
+          penjagaanLabel: 'Childcare ≤12 (RM3,960/yr)',
+          dewasaBekerjaLabel: 'Working Adult 18+ (RM4,944/yr)',
+          dewasaTakBekerjaLabel: 'Non-Working Adult 18+ (RM2,004/yr)',
+          infoTitle: 'Had Kifayah Info',
+          infoBody: {
+            pasangan: 'Spouse under your care. Use the arrows to select None, Non-Working, or Working. Working spouse: RM4,944 per year; non-working spouse: RM2,004 per year.',
+            anak717: 'Dependent deduction for school-going children aged 7–17 is RM4,896 per year (RM408/mo) per child.',
+            anak06: 'Dependent deduction for children aged 6 and below is RM2,100 per year (RM175/mo) per child.'
+          },
+          resEyebrow: (name, yr) => `${name.toUpperCase()} ZAKAT RESULT ${yr}`,
+          statusPending: 'Not Calculated',
+          statusWajib: 'Obligatory',
+          statusBelow: 'Below Nisab',
+          rowGrossAnnual: 'Annual Income',
+          rowGrossBonus: 'Bonus / Side / Rental',
+          rowKifayahHeading: 'Had Kifayah Deductions',
+          rowIndividu: 'Individual',
+          rowPasanganTakBekerja: 'Spouse (Non-Working)',
+          rowPasanganBekerja: 'Spouse (Working)',
+          rowAnak717: n => `Children 7–17 yrs (×${n})`,
+          rowAnak06: n => `Children ≤6 yrs (×${n})`,
+          rowIpt: n => `University Dep. (×${n})`,
+          rowOku: n => `OKU Dependent (×${n})`,
+          rowKronik: n => `Chronic Illness (×${n})`,
+          rowPenjagaan: n => `Childcare ≤12 (×${n})`,
+          rowDewasaBekerja: n => `Working Adult 18+ (×${n})`,
+          rowDewasaTakBekerja: n => `Non-Working Adult 18+ (×${n})`,
+          rowKwspAuto: r => `EPF Contribution (${fmtRate(r)}% Sal.)`,
+          rowKwspManual: 'EPF Contribution (Manual)',
+          rowKwspBerpencen: 'EPF Contribution (Pensionable)',
+          rowThaji: 'Tabung Haji Savings',
+          rowTotalDeduct: 'Total Deductions',
+          rowNetZakatable: 'Zakatable Income',
+          rowTotalSimpanan: 'Total Savings Balance',
+          rowGoldVal: (g, mode) => mode === 'dipakai' ? `Worn Gold (${fmtNum(g)}g, Uruf 800g)` : `Stored Gold (${fmtNum(g)}g, Nisab 85g)`,
+          rowSilverVal: g => `Stored Silver (${fmtNum(g)}g, Nisab 595g)`,
+          rowZakatableVal: 'Zakatable Value',
+          rowKwspTotal: 'Total EPF Withdrawal / Balance',
+          rowSahamTotal: 'Total Shares & Dividends',
+          rowBizAsset: 'Current Assets & Cash',
+          rowBizLiab: 'Current Liabilities (Deduct)',
+          rowBizNet: 'Net Working Capital',
+          rowKriptoTotal: 'Total Crypto Value & Gains',
+          rowFitrahPeople: (n, r) => `${n} pax × ${fmtRM(r)}`,
+          rowRateLabel: 'Zakat Rate',
+          nisabBarLabel: n => `Nisab ${fmtInt(n)}`,
+          msgIdle: {
+            pendapatan: 'Type your salary to get started.',
+            simpanan: 'Enter your lowest annual savings balance.',
+            emas: 'Enter gold or silver weight (in grams).',
+            kwsp: 'Enter EPF withdrawal or eligible balance.',
+            saham: 'Enter shares, unit trust, or dividend amount.',
+            perniagaan: 'Enter current assets, cash, and business liabilities.',
+            kripto: 'Enter crypto holdings and net gains (RM).',
+            fitrah: 'Enter number of dependents (including yourself).'
+          },
+          msgWajib: (z, net, nisab) => `Exceeds Nisab of ${fmtRMInt(nisab)} (base ${fmtRM(net)}). Obligatory Zakat is ${fmtRM(z)}.`,
+          msgWajibFitrah: (n, r, z) => `Total Zakat Fitrah for ${n} pax at ${fmtRM(r)} each is ${fmtRM(z)}.`,
+          msgBelow: (short, nisab) => `Below Nisab of ${fmtRMInt(nisab)} (${fmtRM(short)} short). Zakat is not obligatory yet.`,
+          payDisabled: 'Calculate Zakat First',
+          payNow: z => `Pay Zakat Now — ${fmtRM(z)}`,
+          payVisit: 'Not Obligatory • Visit Billplz UKM',
+          potonganIdleMain: 'Apply for Salary Deduction',
+          potonganIdleSub: 'UKM staff only • Salary Deduction Form',
+          potonganCalcMain: m => `Apply Salary Deduction — ${fmtRM(m)}/mo`,
+          potonganCalcSub: 'UKM staff only • Easy monthly giving',
+          copyAmount: 'Copy Amount',
+          addToCart: 'Add to List',
+          previewReceipt: 'Preview Receipt',
+          cartTitle: 'Combined Zakat List',
+          cartClear: 'Clear',
+          cartTotalLabel: 'Grand Total',
+          cartReceiptBtn: 'Preview Combined Statement',
+          cartPayAllBtn: 'Pay All (Billplz)',
+          notesHeading: 'Calculation & Tax Rebate Notes',
+          notesItems: [
+            'The Selangor wealth/income Zakat rate is <strong>2.5%</strong> once net amount reaches the current Nisab.',
+            'Select <strong>Pensionable (0%)</strong> if you do not contribute to EPF, or click <strong>EPF</strong> to auto-calculate and switch rates (<strong>11%, 9%, 7%, 5.5%, 0%</strong> or custom).',
+            'Payments via the official <strong>Billplz BayarZakatUKM</strong> link qualify for LHDN income tax rebates under current terms.',
+            'The <strong>Salary Deduction Scheme (Zakat)</strong> form via Pusat Islam UKM is for <strong>UKM staff only</strong>.'
+          ],
+          footerBangiTitle: 'UKM Zakat Counter',
+          footerKklTitle: 'UKM Zakat Division',
+          footerContactTitle: 'Contact Us',
+          footerEmailLabel: 'Email',
+          footerCopyright: 'All Rights Reserved &copy; 2026 <strong class="text-white">Universiti Kebangsaan Malaysia</strong> • Zakat Division, Pusat Islam UKM.',
+          nisabModalTitle: 'Current Nisab Settings',
+          nisabModalDesc: 'Customize the Nisab value (RM) for simulation or choose an official Selangor Zakat Board rate below.',
+          nisabInputLabel: 'Nisab Value (RM)',
+          nisabResetBtn: 'Reset Default',
+          nisabSaveBtn: 'Save Nisab',
+          confirmTitle: 'Clear Combined List?',
+          confirmDesc: 'All items in the Combined Zakat List will be removed. Values in the main calculator will remain intact.',
+          confirmCancel: 'Cancel',
+          confirmOk: 'Yes, Clear',
+          receiptTitle: 'Zakat Statement Preview',
+          receiptPrint: 'Print / Save PDF',
+          receiptBillplz: 'Proceed to Billplz Payment',
+          receiptPotongan: 'Apply for Monthly Salary Deduction (UKM Staff Only)',
+          receiptOrg: 'UKM Zakat Trust Fund',
+          receiptSub: 'Zakat Division, Pusat Islam UKM • Bangi & KKL',
+          receiptRefLabel: 'Est. Reference No.',
+          receiptDateLabel: 'Date / Time',
+          receiptColType: 'Zakat Type',
+          receiptColBasis: 'Basis / Notes',
+          receiptColAmt: 'Amount (RM)',
+          receiptGrandTotal: 'Grand Total',
+          receiptNote: 'This statement is a calculation estimate only. An official receipt for LHDN tax rebate claims will be issued once payment is confirmed via UKM Billplz.',
+          receiptEmpty: 'No obligatory zakat amount to display yet.',
+          toastNeedCalcPay: 'Please enter an amount and press ZAKAT first.',
+          toastPotonganOpen: m => m > 0
+            ? `Opening Pusat Islam UKM Salary Deduction form (UKM staff only). Enter ${fmtRM(m)} for monthly deduction.`
+            : 'Opening Pusat Islam UKM Salary Deduction form (UKM staff only).',
+          toastCopied: amt => `Amount RM${amt} copied! Ready to paste in UKM Billplz.`,
+          toastNoAmount: 'No zakat amount to copy or add yet.',
+          toastAddedCart: (name, z) => `${name} (${fmtRM(z)}) added to Combined List.`,
+          toastCartCleared: 'Combined Zakat List has been cleared.',
+          toastCalculated: z => z > 0 ? `Calculated! Total zakat: ${fmtRM(z)}.` : 'Calculated. Below obligatory Nisab threshold.',
+          toastCleared: 'Active field value cleared.',
+          toastPeriod: p => `Period switched to ${p}.`,
+          toastKwspRate: r => r === 0
+            ? 'Pensionable scheme active — EPF contribution locked to RM0.00.'
+            : `EPF contribution updated to ${fmtRate(r)}% of Salary.`,
+          toastKwspResync: r => `EPF re-synced to ${fmtRate(r)}% of Salary.`,
+          toastKwspInvalid: 'Please enter a valid percentage between 0 and 100.',
+          toastNisabSaved: n => `Nisab updated to ${fmtRMInt(n)}.`,
+          toastNisabInvalid: 'Please enter a valid Nisab value (> 0).',
+          toastLangChanged: 'Language switched to English.'
+        }
+      };
+
+      // ============================================================
+      // STATE APLIKASI
+      // ============================================================
+      const state = {
+        lang: loadSavedLang(),
+        activeType: 'pendapatan',
+        activeField: 'gaji',
+        year: '2026',
+        nisab: DEFAULT_NISAB['2026'],
+        withKifayah: true,
+        // KWSP: mode 'auto' | 'manual' | 'berpencen'
+        kwspMode: 'auto',
+        kwspRate: 11,
+        kwspPanelOpen: false,
+        buffer: '0',
+        isFreshBuffer: true,
+        lastCalculatedByType: {},
+        extraDepOpen: false,
+        lastReceiptSource: 'single',
+        // Simpan nilai tahunan bagi setiap medan pendapatan supaya suis tempoh tepat
+        pendapatan: {
+          values: { gaji: 0, bonus: 0, freelance: 0, sewaan: 0, kwsp: 0, thaji: 0 },
+          periods: { gaji: 'monthly', bonus: 'annual', freelance: 'monthly', sewaan: 'monthly', kwsp: 'monthly', thaji: 'monthly' }
+        },
+        deps: {
+          pasangan: 0, // 0=TIADA, 1=TIDAK KERJA, 2=BEKERJA
+          anak717: 0,
+          anak06: 0,
+          ipt: 0,
+          oku: 0,
+          kronik: 0,
+          penjagaan: 0,
+          dewasaBekerja: 0,
+          dewasaTakBekerja: 0
+        },
+        simpanan: { akaun: 0, deposit: 0, tabung: 0 },
+        emas: { mode: 'disimpan', goldPrice: 420, silverPrice: 4.8, emas: 0, perak: 0 },
+        kwsp: { keluar: 0, akaun1: 0 },
+        saham: { saham: 0, unit: 0, dividen: 0 },
+        perniagaan: { aset: 0, tunai: 0, liabiliti: 0 },
+        kripto: { spot: 0, staking: 0 },
+        fitrah: { rate: 8, orang: 0 },
+        cart: []
+      };
+
+      const FIELD_LAYOUTS = {
+        pendapatan: {
+          baseRows: [['gaji', 'bonus', 'freelance', 'sewaan']],
+          kifayahRows: [['kwsp', 'thaji']],
+          defaultField: 'gaji'
+        },
+        simpanan: {
+          baseRows: [['akaun', 'deposit', 'tabung']],
+          defaultField: 'akaun'
+        },
+        emas: {
+          baseRows: [['emas', 'perak']],
+          defaultField: 'emas'
+        },
+        kwsp: {
+          baseRows: [['keluar', 'akaun1']],
+          defaultField: 'keluar'
+        },
+        saham: {
+          baseRows: [['saham', 'unit', 'dividen']],
+          defaultField: 'saham'
+        },
+        perniagaan: {
+          baseRows: [['aset', 'tunai', 'liabiliti']],
+          defaultField: 'aset'
+        },
+        kripto: {
+          baseRows: [['spot', 'staking']],
+          defaultField: 'spot'
+        },
+        fitrah: {
+          baseRows: [['orang']],
+          defaultField: 'orang'
+        }
+      };
+
+      // ============================================================
+      // FUNGSI UTILITI & PEMFORMATAN
+      // ============================================================
+      function loadSavedLang() {
+        try {
+          const saved = localStorage.getItem('ukm_zakat_lang');
+          return saved === 'en' ? 'en' : 'ms';
+        } catch (err) {
+          return 'ms';
+        }
+      }
+
+      function saveLang(lang) {
+        try {
+          localStorage.setItem('ukm_zakat_lang', lang);
+        } catch (err) {
+          // Abaikan jika storan disekat oleh pelayar/iframe
+        }
+      }
+
+      function tr() {
+        return I18N[state.lang] || I18N.ms;
+      }
+
+      function round2(n) {
+        const val = Number(n);
+        if (!Number.isFinite(val)) return 0;
+        return Math.round((val + Number.EPSILON) * 100) / 100;
+      }
+
+      function fmtNum(n) {
+        const val = Number(n);
+        const safe = Number.isFinite(val) ? val : 0;
+        return safe.toLocaleString('en-MY', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+      }
+
+      function fmtInt(n) {
+        const val = Number(n);
+        const safe = Number.isFinite(val) ? Math.round(val) : 0;
+        return safe.toLocaleString('en-MY');
+      }
+
+      function fmtRM(n) {
+        return 'RM' + fmtNum(n);
+      }
+
+      function fmtRMInt(n) {
+        return 'RM' + fmtInt(n);
+      }
+
+      function fmtRate(r) {
+        const num = Number(r);
+        if (!Number.isFinite(num)) return '0';
+        return Number.isInteger(num) ? String(num) : String(round2(num));
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      let toastTimer = null;
+      function showToast(msg, isWarn) {
+        const box = document.getElementById('toastBox');
+        if (!box) return;
+        box.textContent = msg;
+        box.classList.toggle('warn', Boolean(isWarn));
+        box.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          box.classList.remove('show');
+        }, 3200);
+      }
+
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('hidden');
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      }
+
+      // ============================================================
+      // BACAAN / PENULISAN NILAI MEDAN & AUTO KWSP
+      // ============================================================
+      function getGajiAnnual() {
+        return Number(state.pendapatan.values.gaji) || 0;
+      }
+
+      function getKwspAutoAnnual() {
+        if (state.kwspMode === 'berpencen' || state.kwspRate <= 0) return 0;
+        return round2(getGajiAnnual() * (state.kwspRate / 100));
+      }
+
+      function syncKwspFromGaji() {
+        if (state.kwspMode === 'auto') {
+          state.pendapatan.values.kwsp = getKwspAutoAnnual();
+        } else if (state.kwspMode === 'berpencen') {
+          state.pendapatan.values.kwsp = 0;
+        }
+      }
+
+      function getFieldDisplayValue(type, field) {
+        if (type === 'pendapatan') {
+          const annualVal = Number(state.pendapatan.values[field]) || 0;
+          return state.pendapatan.periods[field] === 'monthly'
+            ? round2(annualVal / 12)
+            : round2(annualVal);
+        }
+        return round2(Number(state[type][field]) || 0);
+      }
+
+      function setFieldFromDisplayValue(type, field, displayVal) {
+        const cleanVal = Math.max(0, Number.isFinite(displayVal) ? displayVal : 0);
+        if (type === 'pendapatan') {
+          const annualVal = state.pendapatan.periods[field] === 'monthly'
+            ? round2(cleanVal * 12)
+            : round2(cleanVal);
+          state.pendapatan.values[field] = annualVal;
+          if (field === 'gaji') {
+            syncKwspFromGaji();
+          }
+          if (field === 'kwsp') {
+            state.kwspMode = 'manual';
+          }
+        } else if (type === 'fitrah') {
+          state.fitrah.orang = Math.max(0, Math.floor(cleanVal));
+        } else {
+          state[type][field] = round2(cleanVal);
+        }
+      }
+
+      function syncBuffer() {
+        const val = getFieldDisplayValue(state.activeType, state.activeField);
+        if (state.activeType === 'fitrah') {
+          state.buffer = String(Math.floor(val));
+        } else if (val === 0) {
+          state.buffer = '0';
+        } else {
+          state.buffer = String(Number(val.toFixed(2)));
+        }
+        state.isFreshBuffer = true;
+      }
+
+      function setKwspRate(rate, options) {
+        const opts = options || {};
+        const num = Number(rate);
+        if (!Number.isFinite(num) || num < 0 || num > 100) {
+          showToast(tr().toastKwspInvalid, true);
+          return;
+        }
+        const cleanRate = round2(num);
+        state.kwspRate = cleanRate;
+        if (cleanRate === 0) {
+          state.kwspMode = 'berpencen';
+          state.pendapatan.values.kwsp = 0;
+        } else {
+          state.kwspMode = 'auto';
+          state.pendapatan.values.kwsp = getKwspAutoAnnual();
+        }
+        if (state.activeType === 'pendapatan' && state.activeField === 'kwsp') {
+          syncBuffer();
+        }
+        if (!opts.silent) {
+          showToast(tr().toastKwspRate(cleanRate));
+        }
+        renderAll();
+      }
+
+      function applyBerpencen() {
+        setKwspRate(0);
+      }
+
+      // ============================================================
+      // PENGIRAAN ZAKAT BAGI KESEMUA 8 JENIS
+      // ============================================================
+      function computeActive() {
+        const t = state.activeType;
+        const L = tr();
+        const nisab = Math.max(1, Number(state.nisab) || DEFAULT_NISAB[state.year]);
+
+        if (t === 'pendapatan') {
+          syncKwspFromGaji();
+          const v = state.pendapatan.values;
+          const grossAnnual = round2(v.gaji + v.bonus + v.freelance + v.sewaan);
+          const deductions = [];
+          let totalDeduction = 0;
+
+          if (state.withKifayah) {
+            const pushDed = (label, amt) => {
+              const safeAmt = round2(amt);
+              deductions.push({ label, amt: safeAmt });
+              totalDeduction = round2(totalDeduction + safeAmt);
+            };
+
+            pushDed(L.rowIndividu, KIFAYAH_RATES.individu);
+            if (state.deps.pasangan === 1) {
+              pushDed(L.rowPasanganTakBekerja, KIFAYAH_RATES.pasanganTakBekerja);
+            } else if (state.deps.pasangan === 2) {
+              pushDed(L.rowPasanganBekerja, KIFAYAH_RATES.pasanganBekerja);
+            }
+            if (state.deps.anak717 > 0) pushDed(L.rowAnak717(state.deps.anak717), state.deps.anak717 * KIFAYAH_RATES.anak717);
+            if (state.deps.anak06 > 0) pushDed(L.rowAnak06(state.deps.anak06), state.deps.anak06 * KIFAYAH_RATES.anak06);
+            if (state.deps.ipt > 0) pushDed(L.rowIpt(state.deps.ipt), state.deps.ipt * KIFAYAH_RATES.ipt);
+            if (state.deps.oku > 0) pushDed(L.rowOku(state.deps.oku), state.deps.oku * KIFAYAH_RATES.oku);
+            if (state.deps.kronik > 0) pushDed(L.rowKronik(state.deps.kronik), state.deps.kronik * KIFAYAH_RATES.kronik);
+            if (state.deps.penjagaan > 0) pushDed(L.rowPenjagaan(state.deps.penjagaan), state.deps.penjagaan * KIFAYAH_RATES.penjagaan);
+            if (state.deps.dewasaBekerja > 0) pushDed(L.rowDewasaBekerja(state.deps.dewasaBekerja), state.deps.dewasaBekerja * KIFAYAH_RATES.dewasaBekerja);
+            if (state.deps.dewasaTakBekerja > 0) pushDed(L.rowDewasaTakBekerja(state.deps.dewasaTakBekerja), state.deps.dewasaTakBekerja * KIFAYAH_RATES.dewasaTakBekerja);
+
+            if (state.kwspMode === 'berpencen') {
+              pushDed(L.rowKwspBerpencen, 0);
+            } else if (state.kwspMode === 'manual') {
+              if (v.kwsp > 0) pushDed(L.rowKwspManual, v.kwsp);
+            } else if (v.kwsp > 0) {
+              pushDed(L.rowKwspAuto(state.kwspRate), v.kwsp);
+            }
+
+            if (v.thaji > 0) pushDed(L.rowThaji, v.thaji);
+          }
+
+          const netAnnual = state.withKifayah ? Math.max(0, round2(grossAnnual - totalDeduction)) : grossAnnual;
+          const hasInput = grossAnnual > 0 || v.thaji > 0;
+          const isWajib = grossAnnual > 0 && netAnnual >= nisab;
+          const zakat = isWajib ? round2(netAnnual * ZAKAT_RATE) : 0;
+
+          let basisNote = state.withKifayah ? L.kifayahOn : L.kifayahOff;
+          if (state.withKifayah) {
+            if (state.kwspMode === 'berpencen') {
+              basisNote += state.lang === 'en' ? ' • Pensionable (0%)' : ' • Berpencen (0%)';
+            } else if (state.kwspMode === 'manual') {
+              basisNote += state.lang === 'en' ? ' • EPF Manual' : ' • KWSP Manual';
+            } else {
+              basisNote += state.lang === 'en' ? ` • EPF ${fmtRate(state.kwspRate)}%` : ` • KWSP ${fmtRate(state.kwspRate)}%`;
+            }
+          }
+
+          return {
+            type: t,
+            gross: grossAnnual,
+            deductions,
+            totalDeduction,
+            net: netAnnual,
+            nisab,
+            hasInput,
+            isWajib,
+            zakat,
+            basisNote,
+            showBar: true,
+            barValue: netAnnual
+          };
+        }
+
+        if (t === 'simpanan') {
+          const total = round2(state.simpanan.akaun + state.simpanan.deposit + state.simpanan.tabung);
+          const hasInput = total > 0;
+          const isWajib = total >= nisab;
+          const zakat = isWajib ? round2(total * ZAKAT_RATE) : 0;
+          return {
+            type: t, gross: total, deductions: [], totalDeduction: 0, net: total,
+            nisab, hasInput, isWajib, zakat,
+            basisNote: `${L.rowTotalSimpanan}: ${fmtRM(total)}`,
+            showBar: true, barValue: total
+          };
+        }
+
+        if (t === 'emas') {
+          const gp = Math.max(0, Number(state.emas.goldPrice) || 0);
+          const sp = Math.max(0, Number(state.emas.silverPrice) || 0);
+          const g = Math.max(0, Number(state.emas.emas) || 0);
+          const s = Math.max(0, Number(state.emas.perak) || 0);
+          const goldThreshold = state.emas.mode === 'dipakai' ? GOLD_URUF_GRAMS : GOLD_NISAB_GRAMS;
+          const goldVal = round2(g * gp);
+          const silverVal = round2(s * sp);
+
+          let zakatableGold = 0;
+          if (state.emas.mode === 'dipakai') {
+            zakatableGold = g > GOLD_URUF_GRAMS ? round2((g - GOLD_URUF_GRAMS) * gp) : 0;
+          } else {
+            zakatableGold = g >= GOLD_NISAB_GRAMS ? goldVal : 0;
+          }
+          const zakatableSilver = s >= SILVER_NISAB_GRAMS ? silverVal : 0;
+          const totalZakatable = round2(zakatableGold + zakatableSilver);
+          const hasInput = g > 0 || s > 0;
+          const isWajib = totalZakatable > 0;
+          const zakat = isWajib ? round2(totalZakatable * ZAKAT_RATE) : 0;
+          const goldBarNisabRM = Math.max(1, round2(goldThreshold * gp));
+
+          return {
+            type: t,
+            gross: round2(goldVal + silverVal),
+            goldGrams: g, silverGrams: s, goldVal, silverVal,
+            zakatableGold, zakatableSilver,
+            goldThreshold,
+            deductions: [], totalDeduction: 0, net: totalZakatable,
+            nisab: goldBarNisabRM,
+            hasInput, isWajib, zakat,
+            basisNote: `${state.emas.mode === 'dipakai' ? L.emasDipakai : L.emasDisimpan} • ${fmtNum(g)}g / ${fmtNum(s)}g`,
+            showBar: true,
+            barValue: goldVal > 0 ? goldVal : silverVal
+          };
+        }
+
+        if (t === 'kwsp') {
+          const total = round2(state.kwsp.keluar + state.kwsp.akaun1);
+          const hasInput = total > 0;
+          const isWajib = total >= nisab;
+          const zakat = isWajib ? round2(total * ZAKAT_RATE) : 0;
+          return {
+            type: t, gross: total, deductions: [], totalDeduction: 0, net: total,
+            nisab, hasInput, isWajib, zakat,
+            basisNote: `${L.rowKwspTotal}: ${fmtRM(total)}`,
+            showBar: true, barValue: total
+          };
+        }
+
+        if (t === 'saham') {
+          const total = round2(state.saham.saham + state.saham.unit + state.saham.dividen);
+          const hasInput = total > 0;
+          const isWajib = total >= nisab;
+          const zakat = isWajib ? round2(total * ZAKAT_RATE) : 0;
+          return {
+            type: t, gross: total, deductions: [], totalDeduction: 0, net: total,
+            nisab, hasInput, isWajib, zakat,
+            basisNote: `${L.rowSahamTotal}: ${fmtRM(total)}`,
+            showBar: true, barValue: total
+          };
+        }
+
+        if (t === 'perniagaan') {
+          const assets = round2(state.perniagaan.aset + state.perniagaan.tunai);
+          const liab = round2(state.perniagaan.liabiliti);
+          const net = Math.max(0, round2(assets - liab));
+          const hasInput = assets > 0 || liab > 0;
+          const isWajib = net >= nisab;
+          const zakat = isWajib ? round2(net * ZAKAT_RATE) : 0;
+          return {
+            type: t, gross: assets,
+            deductions: liab > 0 ? [{ label: L.rowBizLiab, amt: liab }] : [],
+            totalDeduction: liab, net,
+            nisab, hasInput, isWajib, zakat,
+            basisNote: `${L.rowBizNet}: ${fmtRM(net)}`,
+            showBar: true, barValue: net
+          };
+        }
+
+        if (t === 'kripto') {
+          const total = round2(state.kripto.spot + state.kripto.staking);
+          const hasInput = total > 0;
+          const isWajib = total >= nisab;
+          const zakat = isWajib ? round2(total * ZAKAT_RATE) : 0;
+          return {
+            type: t, gross: total, deductions: [], totalDeduction: 0, net: total,
+            nisab, hasInput, isWajib, zakat,
+            basisNote: `${L.rowKriptoTotal}: ${fmtRM(total)}`,
+            showBar: true, barValue: total
+          };
+        }
+
+        // Fitrah
+        const orang = Math.max(0, Math.floor(Number(state.fitrah.orang) || 0));
+        const rate = Number(state.fitrah.rate) || 8;
+        const zakat = round2(orang * rate);
+        return {
+          type: 'fitrah',
+          orang,
+          fitrahRate: rate,
+          gross: zakat, deductions: [], totalDeduction: 0, net: zakat,
+          nisab: 0,
+          hasInput: orang > 0,
+          isWajib: orang > 0,
+          zakat,
+          basisNote: L.rowFitrahPeople(orang, rate),
+          showBar: false, barValue: 0
+        };
+      }
+
+      // ============================================================
+      // PENUKARAN BAHASA ANTARA MUKA STATIK
+      // ============================================================
+      function applyLanguage() {
+        const L = tr();
+        document.documentElement.lang = state.lang === 'en' ? 'en' : 'ms';
+        document.title = L.pageTitle;
+
+        const bmBtn = document.getElementById('langBmBtn');
+        const engBtn = document.getElementById('langEngBtn');
+        if (bmBtn && engBtn) {
+          bmBtn.classList.toggle('active', state.lang === 'ms');
+          bmBtn.setAttribute('aria-pressed', state.lang === 'ms' ? 'true' : 'false');
+          engBtn.classList.toggle('active', state.lang === 'en');
+          engBtn.setAttribute('aria-pressed', state.lang === 'en' ? 'true' : 'false');
+        }
+
+        document.getElementById('brandSubTitle').textContent = L.brandSubTitle;
+        document.getElementById('portalLinkText').textContent = L.portalLinkText;
+        document.getElementById('heroEyebrow').textContent = L.heroEyebrow(state.year);
+        document.getElementById('heroHeading').textContent = L.heroHeading;
+        document.getElementById('heroDesc').textContent = L.heroDesc;
+        document.getElementById('heroCtaHint').textContent = L.heroCtaHint;
+        document.getElementById('heroNisabBtn').title = L.heroNisabTitle;
+        document.getElementById('heroRatePill').textContent = L.heroRatePill;
+
+        document.getElementById('typeLabel').textContent = L.typeLabel;
+        const typeSelect = document.getElementById('jenisZakatSelect');
+        Array.from(typeSelect.options).forEach(opt => {
+          if (L.types[opt.value]) opt.textContent = L.types[opt.value];
+        });
+
+        const tahunSelect = document.getElementById('tahunSelect');
+        Array.from(tahunSelect.options).forEach(opt => {
+          opt.textContent = L.yearOption(opt.value);
+        });
+
+        document.getElementById('schemeLabel').textContent = L.schemeLabel;
+        document.getElementById('schemeBerpencenBtn').textContent = L.schemeBerpencen;
+
+        document.getElementById('emasDisimpanBtn').textContent = L.emasDisimpan;
+        document.getElementById('emasDipakaiBtn').textContent = L.emasDipakai;
+        document.getElementById('emasPriceLabel').textContent = L.emasPriceLabel;
+        document.getElementById('perakPriceLabel').textContent = L.perakPriceLabel;
+
+        document.getElementById('fitrahRateTitle').textContent = L.fitrahRateTitle;
+        document.getElementById('fitrahRateNote').textContent = L.fitrahRateNote;
+
+        document.getElementById('kwspRateHeaderLabel').textContent = L.kwspRateHeader;
+        document.getElementById('kwspCustomRateLabel').textContent = L.kwspCustomLabel;
+        document.getElementById('kwspCustomRateInput').placeholder = L.kwspCustomPlaceholder;
+        document.getElementById('kwspCustomRateApplyBtn').textContent = L.kwspCustomApply;
+
+        document.getElementById('pasanganTitle').textContent = L.pasanganTitle;
+        document.getElementById('anak717Title').textContent = L.anak717Title;
+        document.getElementById('anak06Title').textContent = L.anak06Title;
+        document.getElementById('extraDepTitle').textContent = L.extraDepTitle;
+        document.getElementById('iptLabel').textContent = L.iptLabel;
+        document.getElementById('okuLabel').textContent = L.okuLabel;
+        document.getElementById('kronikLabel').textContent = L.kronikLabel;
+        document.getElementById('penjagaanLabel').textContent = L.penjagaanLabel;
+        document.getElementById('dewasaBekerjaLabel').textContent = L.dewasaBekerjaLabel;
+        document.getElementById('dewasaTakBekerjaLabel').textContent = L.dewasaTakBekerjaLabel;
+
+        document.getElementById('copyAmountText').textContent = L.copyAmount;
+        document.getElementById('addToCartText').textContent = L.addToCart;
+        document.getElementById('previewReceiptText').textContent = L.previewReceipt;
+
+        document.getElementById('cartTitle').textContent = L.cartTitle;
+        document.getElementById('cartClearBtn').textContent = L.cartClear;
+        document.getElementById('cartTotalLabel').textContent = L.cartTotalLabel;
+        document.getElementById('cartReceiptBtn').textContent = L.cartReceiptBtn;
+        document.getElementById('cartPayAllBtn').textContent = L.cartPayAllBtn;
+
+        document.getElementById('notesHeading').textContent = L.notesHeading;
+        document.getElementById('notesList').innerHTML = L.notesItems.map(item => `<li>${item}</li>`).join('');
+
+        document.getElementById('footerBangiTitle').textContent = L.footerBangiTitle;
+        document.getElementById('footerKklTitle').textContent = L.footerKklTitle;
+        document.getElementById('footerContactTitle').textContent = L.footerContactTitle;
+        document.getElementById('footerEmailLabel').textContent = L.footerEmailLabel;
+        document.getElementById('footerCopyright').innerHTML = L.footerCopyright;
+
+        document.getElementById('nisabModalTitle').textContent = L.nisabModalTitle;
+        document.getElementById('nisabModalDesc').textContent = L.nisabModalDesc;
+        document.getElementById('nisabInputLabel').textContent = L.nisabInputLabel;
+        document.getElementById('nisabResetBtn').textContent = L.nisabResetBtn;
+        document.getElementById('nisabSaveBtn').textContent = L.nisabSaveBtn;
+
+        document.getElementById('confirmModalTitle').textContent = L.confirmTitle;
+        document.getElementById('confirmModalDesc').textContent = L.confirmDesc;
+        document.getElementById('confirmCancelBtn').textContent = L.confirmCancel;
+        document.getElementById('confirmOkBtn').textContent = L.confirmOk;
+
+        document.getElementById('receiptModalTitle').textContent = L.receiptTitle;
+        document.getElementById('receiptPrintBtn').textContent = L.receiptPrint;
+        document.getElementById('receiptBillplzBtn').textContent = L.receiptBillplz;
+        const receiptPotonganText = document.getElementById('receiptPotonganText');
+        if (receiptPotonganText) receiptPotonganText.textContent = L.receiptPotongan;
+      }
+
+      // ============================================================
+      // RENDER TAB KATEGORI
+      // ============================================================
+      function renderTabs() {
+        const container = document.getElementById('categoryTabs');
+        if (!container) return;
+        const t = state.activeType;
+        const L = tr();
+        const layout = FIELD_LAYOUTS[t];
+        const rows = layout.baseRows.slice();
+        if (t === 'pendapatan' && state.withKifayah && layout.kifayahRows) {
+          rows.push(...layout.kifayahRows);
+        }
+
+        container.innerHTML = rows.map(row => {
+          const colsClass = `cols-${Math.min(4, row.length)}`;
+          const buttons = row.map(field => {
+            const def = L.tabDefs[t][field];
+            const isActive = state.activeField === field;
+            let subText = def.sub || '';
+            if (t === 'pendapatan' && field === 'kwsp') {
+              subText = state.kwspMode === 'berpencen'
+                ? def.subBerpencen
+                : state.kwspMode === 'manual'
+                  ? def.subManual
+                  : def.subAuto(state.kwspRate);
+            }
+
+            const dispVal = getFieldDisplayValue(t, field);
+            const hasVal = dispVal > 0;
+            const badgeText = t === 'emas'
+              ? `${fmtNum(dispVal)}g`
+              : t === 'fitrah'
+                ? `${Math.floor(dispVal)} ${L.unitPax}`
+                : fmtRM(dispVal);
+
+            return `
+              <button type="button" class="cat-tab ${isActive ? 'active' : ''} ${hasVal ? 'has-val' : ''}" data-field="${field}">
+                <span class="t-label">${escapeHtml(def.label)}</span>
+                ${subText ? `<span class="t-sub">${escapeHtml(subText)}</span>` : ''}
+                <span class="t-badge tabular">${escapeHtml(badgeText)}</span>
+              </button>
+            `;
+          }).join('');
+          return `<div class="tabs-row ${colsClass}">${buttons}</div>`;
+        }).join('');
+
+        container.querySelectorAll('.cat-tab').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const field = btn.getAttribute('data-field');
+            if (!field) return;
+            state.activeField = field;
+            if (state.activeType === 'pendapatan' && field === 'kwsp') {
+              if (state.kwspMode === 'auto') {
+                state.pendapatan.values.kwsp = getKwspAutoAnnual();
+              } else if (state.kwspMode === 'berpencen') {
+                state.pendapatan.values.kwsp = 0;
+              }
+              state.kwspPanelOpen = true;
+            } else {
+              state.kwspPanelOpen = false;
+            }
+            syncBuffer();
+            renderAll();
+            if (state.activeType === 'pendapatan' && field === 'kwsp') {
+              const panel = document.getElementById('kwspRatePanel');
+              if (panel) {
+                panel.classList.remove('pulse-highlight');
+                void panel.offsetWidth;
+                panel.classList.add('pulse-highlight');
+                setTimeout(() => panel.classList.remove('pulse-highlight'), 900);
+              }
+            }
+          });
+        });
+      }
+
+      // ============================================================
+      // RENDER KESELURUHAN ANTARA MUKA
+      // ============================================================
+      function renderAll() {
+        const L = tr();
+        const t = state.activeType;
+        const typeName = L.types[t];
+        const calc = computeActive();
+
+        // Tajuk & Pil Nisab
+        document.getElementById('heroEyebrow').textContent = L.heroEyebrow(state.year);
+        document.getElementById('heroNisabText').textContent = L.heroNisabText(state.year, state.nisab);
+        document.getElementById('calcSubtitle').textContent = L.calcSubtitle(typeName);
+        document.getElementById('resEyebrow').textContent = L.resEyebrow(typeName, state.year);
+
+        // Paparan panel ikut jenis zakat & suis Had Kifayah
+        const isPendapatan = t === 'pendapatan';
+        document.getElementById('pendapatanControls').classList.toggle('hidden', !isPendapatan);
+        document.getElementById('kwspSchemeRow').classList.toggle('hidden', !(isPendapatan && state.withKifayah));
+        document.getElementById('dependentsPanel').classList.toggle('hidden', !(isPendapatan && state.withKifayah));
+        document.getElementById('emasControls').classList.toggle('hidden', t !== 'emas');
+        document.getElementById('fitrahControls').classList.toggle('hidden', t !== 'fitrah');
+
+        // Suis Tolakan Had Kifayah
+        const kifBtn = document.getElementById('kifayahToggleBtn');
+        kifBtn.classList.toggle('on', state.withKifayah);
+        kifBtn.setAttribute('aria-pressed', state.withKifayah ? 'true' : 'false');
+        kifBtn.textContent = state.withKifayah ? L.kifayahOn : L.kifayahOff;
+
+        // Suis Skim KWSP / Berpencen
+        const schemeKwspBtn = document.getElementById('schemeKwspBtn');
+        const schemeBerpencenBtn = document.getElementById('schemeBerpencenBtn');
+        const activeRateLabel = state.kwspRate > 0 ? state.kwspRate : 11;
+        schemeKwspBtn.textContent = L.schemeKwsp(activeRateLabel);
+        const isBerpencen = state.kwspMode === 'berpencen' || state.kwspRate === 0;
+        schemeKwspBtn.classList.toggle('active', !isBerpencen);
+        schemeKwspBtn.setAttribute('aria-pressed', !isBerpencen ? 'true' : 'false');
+        schemeBerpencenBtn.classList.toggle('active', isBerpencen);
+        schemeBerpencenBtn.setAttribute('aria-pressed', isBerpencen ? 'true' : 'false');
+
+        // Sub-panel Emas
+        document.getElementById('emasDisimpanBtn').classList.toggle('active', state.emas.mode === 'disimpan');
+        document.getElementById('emasDipakaiBtn').classList.toggle('active', state.emas.mode === 'dipakai');
+
+        // Sub-panel Fitrah
+        document.querySelectorAll('.fitrah-rate-btn').forEach(btn => {
+          btn.classList.toggle('active', Number(btn.getAttribute('data-rate')) === state.fitrah.rate);
+        });
+
+        // Skrin LCD
+        const fieldDef = L.tabDefs[t][state.activeField];
+        const lcdTitleBtn = document.getElementById('lcdTitleBtn');
+        const lcdCaret = document.getElementById('lcdCaret');
+        const lcdModeBadges = document.getElementById('lcdModeBadges');
+        const lcdModeBadge = document.getElementById('lcdModeBadge');
+        const lcdRateChip = document.getElementById('lcdRateChip');
+        const lcdResyncBtn = document.getElementById('lcdResyncBtn');
+        const lcdBerpencenBtn = document.getElementById('lcdBerpencenBtn');
+
+        if (isPendapatan) {
+          const pText = state.pendapatan.periods[state.activeField] === 'monthly' ? L.periodMonthly : L.periodAnnual;
+          document.getElementById('lcdTitleText').textContent = `${fieldDef.label} ${pText}`;
+          lcdTitleBtn.classList.add('clickable');
+          lcdTitleBtn.title = L.periodToggleTitle;
+          lcdCaret.classList.remove('hidden');
+        } else {
+          document.getElementById('lcdTitleText').textContent = fieldDef.label;
+          lcdTitleBtn.classList.remove('clickable');
+          lcdTitleBtn.title = '';
+          lcdCaret.classList.add('hidden');
+        }
+
+        // Lencana & cip pada skrin LCD apabila tab KWSP aktif
+        const isKwspTab = isPendapatan && state.withKifayah && state.activeField === 'kwsp';
+        lcdModeBadges.classList.toggle('hidden', !isKwspTab);
+        if (isKwspTab) {
+          const resyncTarget = state.kwspRate > 0 ? state.kwspRate : 11;
+          if (state.kwspMode === 'berpencen') {
+            lcdModeBadge.className = 'lcd-mode-badge berpencen';
+            lcdModeBadge.textContent = L.badgeBerpencen;
+            lcdRateChip.classList.remove('hidden');
+            lcdRateChip.textContent = L.chipChangeRate;
+            lcdResyncBtn.classList.remove('hidden');
+            lcdResyncBtn.textContent = L.chipResync(11);
+            lcdBerpencenBtn.classList.add('hidden');
+          } else if (state.kwspMode === 'manual') {
+            lcdModeBadge.className = 'lcd-mode-badge manual';
+            lcdModeBadge.textContent = L.badgeManual;
+            lcdRateChip.classList.remove('hidden');
+            lcdRateChip.textContent = L.chipChangeRate;
+            lcdResyncBtn.classList.remove('hidden');
+            lcdResyncBtn.textContent = L.chipResync(resyncTarget);
+            lcdBerpencenBtn.classList.remove('hidden');
+            lcdBerpencenBtn.textContent = L.chipBerpencen;
+          } else {
+            lcdModeBadge.className = 'lcd-mode-badge';
+            lcdModeBadge.textContent = L.badgeAuto(state.kwspRate);
+            lcdRateChip.classList.remove('hidden');
+            lcdRateChip.textContent = L.chipChangeRate;
+            lcdResyncBtn.classList.add('hidden');
+            lcdBerpencenBtn.classList.remove('hidden');
+            lcdBerpencenBtn.textContent = L.chipBerpencen;
+          }
+          document.getElementById('lcdHint').textContent = state.kwspMode === 'berpencen'
+            ? fieldDef.hintBerpencen
+            : state.kwspMode === 'manual'
+              ? fieldDef.hintManual
+              : fieldDef.hintAuto(state.kwspRate);
+        } else if (t === 'emas' && state.activeField === 'emas') {
+          document.getElementById('lcdHint').textContent = state.emas.mode === 'dipakai'
+            ? fieldDef.hintDipakai
+            : fieldDef.hintDisimpan;
+        } else {
+          document.getElementById('lcdHint').textContent = fieldDef.hint;
+        }
+
+        // Unit & nilai LCD
+        document.getElementById('lcdUnit').textContent = t === 'emas' ? 'GRAM' : t === 'fitrah' ? L.unitPax : 'RM';
+        const lcdNumEl = document.getElementById('lcdValue');
+        if (!state.isFreshBuffer && state.buffer.includes('.')) {
+          const [intPart, decPart] = state.buffer.split('.');
+          const intFormatted = Number(intPart || 0).toLocaleString('en-MY');
+          lcdNumEl.textContent = `${intFormatted}.${decPart}`;
+        } else if (t === 'fitrah') {
+          lcdNumEl.textContent = fmtInt(getFieldDisplayValue(t, state.activeField));
+        } else {
+          lcdNumEl.textContent = fmtNum(getFieldDisplayValue(t, state.activeField));
+        }
+
+        document.getElementById('lcdFooterLeft').textContent = L.lcdFooterLeft(state.year, calc.zakat);
+        document.getElementById('lcdFooterRight').textContent = state.lastCalculatedByType[t] ? L.statusCalculated : L.statusReady;
+
+        // Panel Tukar Peratus KWSP
+        const kwspPanel = document.getElementById('kwspRatePanel');
+        const showKwspPanel = isPendapatan && state.withKifayah && state.activeField === 'kwsp' && state.kwspPanelOpen;
+        kwspPanel.classList.toggle('hidden', !showKwspPanel);
+        if (showKwspPanel) {
+          document.getElementById('kwspRateCurrentLabel').textContent = state.kwspMode === 'berpencen'
+            ? L.kwspRateCurrentBerpencen
+            : state.kwspMode === 'manual'
+              ? L.kwspRateCurrentManual
+              : L.kwspRateCurrentAuto(state.kwspRate);
+          kwspPanel.querySelectorAll('.kwsp-rate-btn').forEach(btn => {
+            const r = Number(btn.getAttribute('data-rate'));
+            const isMatched = state.kwspMode !== 'manual' && Math.abs(r - state.kwspRate) < 0.001;
+            btn.classList.toggle('active', isMatched);
+          });
+        }
+
+        // Render tab kategori
+        renderTabs();
+
+        // Kiraan tanggungan UI
+        document.getElementById('pasanganLabel').textContent = L.pasanganOptions[state.deps.pasangan] || L.pasanganOptions[0];
+        document.getElementById('anak717Count').textContent = state.deps.anak717;
+        document.getElementById('anak06Count').textContent = state.deps.anak06;
+        document.getElementById('iptCount').textContent = state.deps.ipt;
+        document.getElementById('okuCount').textContent = state.deps.oku;
+        document.getElementById('kronikCount').textContent = state.deps.kronik;
+        document.getElementById('penjagaanCount').textContent = state.deps.penjagaan;
+        document.getElementById('dewasaBekerjaCount').textContent = state.deps.dewasaBekerja;
+        document.getElementById('dewasaTakBekerjaCount').textContent = state.deps.dewasaTakBekerja;
+
+        const extraTotal = state.deps.ipt + state.deps.oku + state.deps.kronik + state.deps.penjagaan + state.deps.dewasaBekerja + state.deps.dewasaTakBekerja;
+        document.getElementById('extraDepSummary').textContent = extraTotal > 0 ? `(${extraTotal})` : '';
+        document.getElementById('extraDepBody').classList.toggle('hidden', !state.extraDepOpen);
+        document.getElementById('extraDepToggle').setAttribute('aria-expanded', state.extraDepOpen ? 'true' : 'false');
+        document.getElementById('extraDepChevron').style.transform = state.extraDepOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+
+        // Pecahan Hasil (kanan)
+        const breakdown = document.getElementById('resultBreakdown');
+        if (t === 'pendapatan') {
+          let html = `
+            <div class="res-row">
+              <span>${escapeHtml(L.rowGrossAnnual)}</span>
+              <span class="tabular">${fmtRM(calc.gross)}</span>
+            </div>
+          `;
+          if (state.withKifayah) {
+            html += `<div class="kifayah-section-title">${escapeHtml(L.rowKifayahHeading)}</div>`;
+            html += calc.deductions.map(d => `
+              <div class="res-row deduct-row">
+                <span>${escapeHtml(d.label)}</span>
+                <span class="val tabular">${d.amt > 0 ? '-' + fmtRM(d.amt) : fmtRM(0)}</span>
+              </div>
+            `).join('');
+            html += `
+              <div class="res-row subtle">
+                <span>${escapeHtml(L.rowTotalDeduct)}</span>
+                <span class="tabular">-${fmtRM(calc.totalDeduction)}</span>
+              </div>
+              <div class="res-row total-row">
+                <span>${escapeHtml(L.rowNetZakatable)}</span>
+                <span class="tabular">${fmtRM(calc.net)}</span>
+              </div>
+            `;
+          }
+          breakdown.innerHTML = html;
+        } else if (t === 'simpanan') {
+          breakdown.innerHTML = `
+            <div class="res-row">
+              <span>${escapeHtml(L.rowTotalSimpanan)}</span>
+              <span class="tabular">${fmtRM(calc.net)}</span>
+            </div>
+            <div class="res-row subtle">
+              <span>${escapeHtml(L.rowRateLabel)}</span>
+              <span class="tabular">2.5%</span>
+            </div>
+          `;
+        } else if (t === 'emas') {
+          breakdown.innerHTML = `
+            <div class="res-row subtle">
+              <span>${escapeHtml(L.rowGoldVal(calc.goldGrams, state.emas.mode))}</span>
+              <span class="tabular">${fmtRM(calc.goldVal)}</span>
+            </div>
+            <div class="res-row subtle">
+              <span>${escapeHtml(L.rowSilverVal(calc.silverGrams))}</span>
+              <span class="tabular">${fmtRM(calc.silverVal)}</span>
+            </div>
+            <div class="res-row total-row">
+              <span>${escapeHtml(L.rowZakatableVal)}</span>
+              <span class="tabular">${fmtRM(calc.net)}</span>
+            </div>
+          `;
+        } else if (t === 'kwsp') {
+          breakdown.innerHTML = `
+            <div class="res-row">
+              <span>${escapeHtml(L.rowKwspTotal)}</span>
+              <span class="tabular">${fmtRM(calc.net)}</span>
+            </div>
+          `;
+        } else if (t === 'saham') {
+          breakdown.innerHTML = `
+            <div class="res-row">
+              <span>${escapeHtml(L.rowSahamTotal)}</span>
+              <span class="tabular">${fmtRM(calc.net)}</span>
+            </div>
+          `;
+        } else if (t === 'perniagaan') {
+          breakdown.innerHTML = `
+            <div class="res-row subtle">
+              <span>${escapeHtml(L.rowBizAsset)}</span>
+              <span class="tabular">${fmtRM(calc.gross)}</span>
+            </div>
+            <div class="res-row deduct-row">
+              <span>${escapeHtml(L.rowBizLiab)}</span>
+              <span class="val tabular">-${fmtRM(calc.totalDeduction)}</span>
+            </div>
+            <div class="res-row total-row">
+              <span>${escapeHtml(L.rowBizNet)}</span>
+              <span class="tabular">${fmtRM(calc.net)}</span>
+            </div>
+          `;
+        } else if (t === 'kripto') {
+          breakdown.innerHTML = `
+            <div class="res-row">
+              <span>${escapeHtml(L.rowKriptoTotal)}</span>
+              <span class="tabular">${fmtRM(calc.net)}</span>
+            </div>
+          `;
+        } else {
+          breakdown.innerHTML = `
+            <div class="res-row">
+              <span>${escapeHtml(L.rowFitrahPeople(calc.orang, calc.fitrahRate))}</span>
+              <span class="tabular">${fmtRM(calc.zakat)}</span>
+            </div>
+          `;
+        }
+
+        // Bar Kemajuan Nisab
+        const nisabBarWrap = document.getElementById('nisabBarWrap');
+        nisabBarWrap.classList.toggle('hidden', !calc.showBar);
+        if (calc.showBar) {
+          const maxScale = Math.max(80000, Math.ceil((Math.max(calc.nisab * 2, calc.barValue * 1.15)) / 10000) * 10000);
+          const pct = Math.min(100, Math.max(0, (calc.barValue / maxScale) * 100));
+          const markerPct = Math.min(95, Math.max(5, (calc.nisab / maxScale) * 100));
+          const fill = document.getElementById('nisabBarFill');
+          fill.style.width = `${pct}%`;
+          fill.classList.toggle('below', calc.barValue < calc.nisab);
+          document.getElementById('nisabBarMarker').style.left = `${markerPct}%`;
+          document.getElementById('nisabBarMarkerText').textContent = L.nisabBarLabel(calc.nisab);
+          document.getElementById('nisabBarMaxLabel').textContent = fmtInt(maxScale);
+        }
+
+        // Status Pil, Amaun Besar & Mesej
+        const pill = document.getElementById('statusPill');
+        const statusTxt = document.getElementById('statusText');
+        const bigAmt = document.getElementById('bigZakatAmount');
+        const msgEl = document.getElementById('resultMessage');
+        const payBtn = document.getElementById('billplzPayBtn');
+
+        bigAmt.textContent = fmtRM(calc.zakat);
+
+        if (!calc.hasInput) {
+          pill.className = 'status-pill';
+          statusTxt.textContent = L.statusPending;
+          msgEl.textContent = L.msgIdle[t];
+          payBtn.className = 'btn-billplz muted';
+          payBtn.textContent = L.payDisabled;
+          payBtn.setAttribute('aria-disabled', 'true');
+        } else if (calc.isWajib && calc.zakat > 0) {
+          pill.className = 'status-pill wajib';
+          statusTxt.textContent = L.statusWajib;
+          msgEl.textContent = t === 'fitrah'
+            ? L.msgWajibFitrah(calc.orang, calc.fitrahRate, calc.zakat)
+            : L.msgWajib(calc.zakat, calc.net, calc.nisab);
+          payBtn.className = 'btn-billplz primary';
+          payBtn.textContent = L.payNow(calc.zakat);
+          payBtn.setAttribute('aria-disabled', 'false');
+        } else {
+          pill.className = 'status-pill tak-wajib';
+          statusTxt.textContent = L.statusBelow;
+          const shortAmt = Math.max(0, round2(calc.nisab - calc.net));
+          msgEl.textContent = L.msgBelow(shortAmt, calc.nisab);
+          payBtn.className = 'btn-billplz secondary-dark';
+          payBtn.textContent = L.payVisit;
+          payBtn.setAttribute('aria-disabled', 'false');
+        }
+
+        // Butang Permohonan Skim Potongan Gaji (disembunyikan bagi Fitrah & amaun bawah Nisab)
+        const potonganBtn = document.getElementById('potonganGajiBtn');
+        const potonganMain = document.getElementById('potonganGajiMain');
+        const potonganSub = document.getElementById('potonganGajiSub');
+        const calendarIcon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg>';
+
+        if (potonganBtn && potonganMain && potonganSub) {
+          if (t === 'fitrah' || (calc.hasInput && (!calc.isWajib || calc.zakat <= 0))) {
+            potonganBtn.classList.add('hidden');
+          } else if (calc.isWajib && calc.zakat > 0) {
+            const monthly = round2(calc.zakat / 12);
+            potonganBtn.classList.remove('hidden', 'soft');
+            potonganMain.innerHTML = `${calendarIcon}<span>${escapeHtml(L.potonganCalcMain(monthly))}</span>`;
+            potonganSub.textContent = L.potonganCalcSub;
+          } else {
+            potonganBtn.classList.remove('hidden');
+            potonganBtn.classList.add('soft');
+            potonganMain.innerHTML = `${calendarIcon}<span>${escapeHtml(L.potonganIdleMain)}</span>`;
+            potonganSub.textContent = L.potonganIdleSub;
+          }
+        }
+
+        renderCart();
+      }
+
+      // ============================================================
+      // RENDER SENARAI GABUNGAN ZAKAT
+      // ============================================================
+      function renderCart() {
+        const L = tr();
+        const card = document.getElementById('cartCard');
+        const list = document.getElementById('cartItemsList');
+        const badge = document.getElementById('cartCountBadge');
+        const totalEl = document.getElementById('cartTotalAmount');
+
+        card.classList.toggle('hidden', state.cart.length === 0);
+        badge.textContent = String(state.cart.length);
+
+        const total = round2(state.cart.reduce((sum, it) => sum + (Number(it.zakat) || 0), 0));
+        totalEl.textContent = fmtRM(total);
+
+        list.innerHTML = state.cart.map((it, idx) => `
+          <div class="flex items-center justify-between gap-3 py-2.5">
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold text-[#000034] truncate">${escapeHtml(L.types[it.type] || it.name)} (${escapeHtml(it.year)})</div>
+              <div class="text-[11px] font-medium text-[#6c757d] truncate">${escapeHtml(it.basisNote)}</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-sm font-black text-[#003087] tabular">${fmtRM(it.zakat)}</span>
+              <button type="button" class="w-6 h-6 rounded-full bg-[#fee2e2] text-[#dc3545] text-xs font-black hover:bg-[#dc3545] hover:text-white transition-colors cart-remove-btn" data-idx="${idx}" aria-label="Buang">×</button>
+            </div>
+          </div>
+        `).join('');
+
+        list.querySelectorAll('.cart-remove-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-idx'));
+            if (Number.isInteger(idx) && idx >= 0 && idx < state.cart.length) {
+              state.cart.splice(idx, 1);
+              renderCart();
+            }
+          });
+        });
+      }
+
+      // ============================================================
+      // BINA HTML PENYATA / RESIT PRATONTON
+      // ============================================================
+      function buildReceiptHTML(items) {
+        const L = tr();
+        const now = new Date();
+        const locale = state.lang === 'en' ? 'en-MY' : 'ms-MY';
+        const dateStr = now.toLocaleString(locale, {
+          year: 'numeric', month: 'short', day: '2-digit',
+          hour: '2-digit', minute: '2-digit'
+        });
+        const refNo = `UKM-${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}-${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}`;
+
+        if (!items || items.length === 0) {
+          return `<div class="text-center text-xs text-[#6c757d] py-6 font-semibold">${escapeHtml(L.receiptEmpty)}</div>`;
+        }
+
+        const total = round2(items.reduce((s, it) => s + (Number(it.zakat) || 0), 0));
+        const rowsHtml = items.map(it => `
+          <tr class="border-b border-[#e2e8f0]">
+            <td class="py-2 pr-2 font-bold text-[#000034] align-top">${escapeHtml(L.types[it.type] || it.name)}</td>
+            <td class="py-2 px-1 text-[11px] text-[#6c757d] align-top">${escapeHtml(it.basisNote)}</td>
+            <td class="py-2 pl-2 text-right font-extrabold text-[#003087] tabular align-top">${fmtNum(it.zakat)}</td>
+          </tr>
+        `).join('');
+
+        return `
+          <div class="border-b-2 border-[#003087] pb-3 mb-3 flex items-start justify-between gap-3">
+            <div>
+              <div class="font-heading text-sm font-bold text-[#000034]">${escapeHtml(L.receiptOrg)}</div>
+              <div class="text-[11px] text-[#6c757d]">${escapeHtml(L.receiptSub)}</div>
+            </div>
+            <span class="px-2 py-0.5 rounded-md bg-[#ffc107] text-[#000034] text-[10px] font-black">UKM</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-[11px] mb-3">
+            <div>
+              <div class="text-[#6c757d] font-semibold">${escapeHtml(L.receiptRefLabel)}</div>
+              <div class="font-extrabold text-[#000034] tabular">${escapeHtml(refNo)}</div>
+            </div>
+            <div class="text-right">
+              <div class="text-[#6c757d] font-semibold">${escapeHtml(L.receiptDateLabel)}</div>
+              <div class="font-extrabold text-[#000034]">${escapeHtml(dateStr)}</div>
+            </div>
+          </div>
+          <table class="w-full text-xs mb-3">
+            <thead>
+              <tr class="border-b border-[#cbd5e1] text-[10.5px] uppercase tracking-wider text-[#6c757d]">
+                <th class="text-left pb-1.5 font-extrabold">${escapeHtml(L.receiptColType)}</th>
+                <th class="text-left pb-1.5 px-1 font-extrabold">${escapeHtml(L.receiptColBasis)}</th>
+                <th class="text-right pb-1.5 font-extrabold">${escapeHtml(L.receiptColAmt)}</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+          <div class="flex items-center justify-between pt-2.5 border-t-2 border-[#000034] mb-3">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-[#000034]">${escapeHtml(L.receiptGrandTotal)}</span>
+            <span class="font-heading text-xl font-bold text-[#003087] tabular">${fmtRM(total)}</span>
+          </div>
+          <p class="text-[10.5px] text-[#6c757d] leading-relaxed">${escapeHtml(L.receiptNote)}</p>
+        `;
+      }
+
+      // ============================================================
+      // PENGENDALI PAD KEKUNCI
+      // ============================================================
+      function handleKeyInput(key) {
+        const isFitrah = state.activeType === 'fitrah';
+        if (isFitrah && key === '.') return;
+
+        let buf = state.isFreshBuffer ? '' : state.buffer;
+
+        if (key === '.') {
+          if (buf === '') buf = '0.';
+          else if (!buf.includes('.')) buf += '.';
+        } else {
+          if (buf === '0') buf = key === '00' ? '0' : key;
+          else if (buf === '' && key === '00') buf = '0';
+          else buf += key;
+
+          if (buf.includes('.')) {
+            const parts = buf.split('.');
+            buf = `${parts[0]}.${parts[1].slice(0, 2)}`;
+          }
+          const intPart = buf.split('.')[0];
+          if (intPart.length > 10) return;
+        }
+
+        state.buffer = buf || '0';
+        state.isFreshBuffer = false;
+        const parsed = parseFloat(state.buffer);
+        setFieldFromDisplayValue(state.activeType, state.activeField, Number.isFinite(parsed) ? parsed : 0);
+        renderAll();
+      }
+
+      function handleBackspace() {
+        let buf = state.isFreshBuffer ? state.buffer : state.buffer;
+        if (buf.length <= 1 || state.isFreshBuffer) {
+          state.buffer = '0';
+          state.isFreshBuffer = true;
+        } else {
+          buf = buf.slice(0, -1);
+          state.buffer = buf === '' || buf === '-' ? '0' : buf;
+          state.isFreshBuffer = false;
+        }
+        const parsed = parseFloat(state.buffer);
+        setFieldFromDisplayValue(state.activeType, state.activeField, Number.isFinite(parsed) ? parsed : 0);
+        renderAll();
+      }
+
+      function handleClear() {
+        state.buffer = '0';
+        state.isFreshBuffer = true;
+        if (state.activeType === 'pendapatan') {
+          state.pendapatan.values[state.activeField] = 0;
+          if (state.activeField === 'gaji') {
+            syncKwspFromGaji();
+          } else if (state.activeField === 'kwsp') {
+            state.kwspMode = 'manual';
+          }
+        } else if (state.activeType === 'fitrah') {
+          state.fitrah.orang = 0;
+        } else {
+          state[state.activeType][state.activeField] = 0;
+        }
+        showToast(tr().toastCleared);
+        renderAll();
+      }
+
+      function handleCalculate() {
+        state.lastCalculatedByType[state.activeType] = true;
+        state.isFreshBuffer = true;
+        const calc = computeActive();
+        renderAll();
+        const bigAmt = document.getElementById('bigZakatAmount');
+        if (bigAmt) {
+          bigAmt.classList.remove('pulse');
+          void bigAmt.offsetWidth;
+          bigAmt.classList.add('pulse');
+          setTimeout(() => bigAmt.classList.remove('pulse'), 220);
+        }
+        showToast(tr().toastCalculated(calc.zakat));
+      }
+
+      function copyToClipboardFallback(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (err) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      // ============================================================
+      // PENDAFTARAN SEMUA PENDENGAR ACARA (BIND EVENTS)
+      // ============================================================
+      function bindEvents() {
+        // Suis Bahasa BM / ENG
+        document.querySelectorAll('#langToggle .lang-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const newLang = btn.getAttribute('data-lang');
+            if (!newLang || newLang === state.lang) return;
+            state.lang = newLang;
+            saveLang(newLang);
+            applyLanguage();
+            renderAll();
+            if (!document.getElementById('receiptModal').classList.contains('hidden')) {
+              const items = state.lastReceiptSource === 'cart'
+                ? state.cart
+                : (() => {
+                    const c = computeActive();
+                    return c.zakat > 0 ? [{ type: state.activeType, name: tr().types[state.activeType], year: state.year, basisNote: c.basisNote, zakat: c.zakat }] : [];
+                  })();
+              document.getElementById('receiptContent').innerHTML = buildReceiptHTML(items);
+            }
+            showToast(tr().toastLangChanged);
+          });
+        });
+
+        // Tukar Jenis Zakat
+        document.getElementById('jenisZakatSelect').addEventListener('change', e => {
+          const newType = e.target.value;
+          if (!FIELD_LAYOUTS[newType]) return;
+          state.activeType = newType;
+          state.activeField = FIELD_LAYOUTS[newType].defaultField;
+          state.kwspPanelOpen = false;
+          syncBuffer();
+          renderAll();
+        });
+
+        // Tukar Tahun
+        document.getElementById('tahunSelect').addEventListener('change', e => {
+          state.year = e.target.value;
+          state.nisab = DEFAULT_NISAB[state.year] || DEFAULT_NISAB['2026'];
+          renderAll();
+        });
+
+        // Suis Dengan / Tanpa Tolakan Had Kifayah
+        document.getElementById('kifayahToggleBtn').addEventListener('click', () => {
+          state.withKifayah = !state.withKifayah;
+          if (!state.withKifayah && (state.activeField === 'kwsp' || state.activeField === 'thaji')) {
+            state.activeField = 'gaji';
+            state.kwspPanelOpen = false;
+          }
+          syncBuffer();
+          renderAll();
+        });
+
+        // Suis Skim KWSP / Berpencen
+        document.getElementById('schemeKwspBtn').addEventListener('click', () => {
+          const targetRate = state.kwspRate > 0 ? state.kwspRate : 11;
+          setKwspRate(targetRate);
+        });
+
+        document.getElementById('schemeBerpencenBtn').addEventListener('click', () => {
+          applyBerpencen();
+        });
+
+        // Panel Emas & Perak
+        document.getElementById('emasDisimpanBtn').addEventListener('click', () => {
+          state.emas.mode = 'disimpan';
+          renderAll();
+        });
+        document.getElementById('emasDipakaiBtn').addEventListener('click', () => {
+          state.emas.mode = 'dipakai';
+          renderAll();
+        });
+        document.getElementById('emasPriceInput').addEventListener('input', e => {
+          state.emas.goldPrice = Math.max(0, Number(e.target.value) || 0);
+          renderAll();
+        });
+        document.getElementById('perakPriceInput').addEventListener('input', e => {
+          state.emas.silverPrice = Math.max(0, Number(e.target.value) || 0);
+          renderAll();
+        });
+
+        // Panel Fitrah
+        document.querySelectorAll('.fitrah-rate-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.fitrah.rate = Number(btn.getAttribute('data-rate')) || 8;
+            renderAll();
+          });
+        });
+
+        // Tukar tempoh Sebulan / Setahun di tajuk LCD
+        document.getElementById('lcdTitleBtn').addEventListener('click', () => {
+          if (state.activeType !== 'pendapatan') return;
+          const cur = state.pendapatan.periods[state.activeField];
+          const next = cur === 'monthly' ? 'annual' : 'monthly';
+          state.pendapatan.periods[state.activeField] = next;
+          syncBuffer();
+          renderAll();
+          showToast(tr().toastPeriod(next === 'monthly' ? tr().periodMonthly : tr().periodAnnual));
+        });
+
+        // Cip LCD bagi tab KWSP
+        document.getElementById('lcdRateChip').addEventListener('click', () => {
+          state.kwspPanelOpen = !state.kwspPanelOpen;
+          renderAll();
+        });
+        document.getElementById('lcdResyncBtn').addEventListener('click', () => {
+          const target = state.kwspMode === 'berpencen' || state.kwspRate <= 0 ? 11 : state.kwspRate;
+          state.kwspRate = target;
+          state.kwspMode = 'auto';
+          state.pendapatan.values.kwsp = getKwspAutoAnnual();
+          syncBuffer();
+          renderAll();
+          showToast(tr().toastKwspResync(target));
+        });
+        document.getElementById('lcdBerpencenBtn').addEventListener('click', () => {
+          applyBerpencen();
+        });
+
+        // Panel Tukar Peratus KWSP
+        document.querySelectorAll('#kwspRatePanel .kwsp-rate-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            setKwspRate(Number(btn.getAttribute('data-rate')));
+          });
+        });
+        document.getElementById('kwspCustomRateApplyBtn').addEventListener('click', () => {
+          const raw = document.getElementById('kwspCustomRateInput').value.trim();
+          if (raw === '') {
+            showToast(tr().toastKwspInvalid, true);
+            return;
+          }
+          setKwspRate(parseFloat(raw));
+        });
+        document.getElementById('kwspCustomRateInput').addEventListener('keydown', e => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            document.getElementById('kwspCustomRateApplyBtn').click();
+          }
+        });
+
+        // Pad Kekunci Skrin
+        document.querySelectorAll('.num-key').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const key = btn.getAttribute('data-key');
+            const action = btn.getAttribute('data-action');
+            if (key !== null) handleKeyInput(key);
+            else if (action === 'clear') handleClear();
+            else if (action === 'back') handleBackspace();
+            else if (action === 'calc') handleCalculate();
+          });
+        });
+
+        // Sokongan Papan Kekunci Fizikal
+        document.addEventListener('keydown', e => {
+          const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
+          if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
+          if (!document.getElementById('nisabModal').classList.contains('hidden')) return;
+          if (!document.getElementById('confirmModal').classList.contains('hidden')) return;
+          if (!document.getElementById('receiptModal').classList.contains('hidden')) return;
+          if (!document.getElementById('infoModal').classList.contains('hidden')) return;
+
+          if (/^[0-9]$/.test(e.key)) {
+            e.preventDefault();
+            handleKeyInput(e.key);
+          } else if (e.key === '.') {
+            e.preventDefault();
+            handleKeyInput('.');
+          } else if (e.key === 'Backspace') {
+            e.preventDefault();
+            handleBackspace();
+          } else if (e.key === 'Escape' || e.key === 'Delete') {
+            e.preventDefault();
+            handleClear();
+          } else if (e.key === 'Enter' || e.key === '=') {
+            e.preventDefault();
+            handleCalculate();
+          }
+        });
+
+        // Steppers Tanggungan
+        document.getElementById('pasanganPrevBtn').addEventListener('click', () => {
+          state.deps.pasangan = (state.deps.pasangan + 2) % 3;
+          renderAll();
+        });
+        document.getElementById('pasanganNextBtn').addEventListener('click', () => {
+          state.deps.pasangan = (state.deps.pasangan + 1) % 3;
+          renderAll();
+        });
+
+        const bindStepper = (decId, incId, key) => {
+          document.getElementById(decId).addEventListener('click', () => {
+            state.deps[key] = Math.max(0, state.deps[key] - 1);
+            renderAll();
+          });
+          document.getElementById(incId).addEventListener('click', () => {
+            state.deps[key] = Math.min(20, state.deps[key] + 1);
+            renderAll();
+          });
+        };
+
+        bindStepper('anak717Dec', 'anak717Inc', 'anak717');
+        bindStepper('anak06Dec', 'anak06Inc', 'anak06');
+        bindStepper('iptDec', 'iptInc', 'ipt');
+        bindStepper('okuDec', 'okuInc', 'oku');
+        bindStepper('kronikDec', 'kronikInc', 'kronik');
+        bindStepper('penjagaanDec', 'penjagaanInc', 'penjagaan');
+        bindStepper('dewasaBekerjaDec', 'dewasaBekerjaInc', 'dewasaBekerja');
+        bindStepper('dewasaTakBekerjaDec', 'dewasaTakBekerjaInc', 'dewasaTakBekerja');
+
+        document.getElementById('extraDepToggle').addEventListener('click', () => {
+          state.extraDepOpen = !state.extraDepOpen;
+          renderAll();
+        });
+
+        // Modal Info Had Kifayah
+        const openInfo = key => {
+          const L = tr();
+          document.getElementById('infoModalTitle').textContent = L.infoTitle;
+          document.getElementById('infoModalBody').textContent = L.infoBody[key] || '';
+          openModal('infoModal');
+        };
+        document.getElementById('pasanganInfoBtn').addEventListener('click', () => openInfo('pasangan'));
+        document.getElementById('anak717InfoBtn').addEventListener('click', () => openInfo('anak717'));
+        document.getElementById('anak06InfoBtn').addEventListener('click', () => openInfo('anak06'));
+        document.getElementById('infoModalClose').addEventListener('click', () => closeModal('infoModal'));
+
+        // Modal Nisab
+        document.getElementById('heroNisabBtn').addEventListener('click', () => {
+          document.getElementById('nisabInput').value = String(state.nisab);
+          openModal('nisabModal');
+        });
+        document.getElementById('nisabModalClose').addEventListener('click', () => closeModal('nisabModal'));
+        document.getElementById('nisabPreset2026').addEventListener('click', () => {
+          document.getElementById('nisabInput').value = String(DEFAULT_NISAB['2026']);
+        });
+        document.getElementById('nisabPreset2025').addEventListener('click', () => {
+          document.getElementById('nisabInput').value = String(DEFAULT_NISAB['2025']);
+        });
+        document.getElementById('nisabResetBtn').addEventListener('click', () => {
+          state.nisab = DEFAULT_NISAB[state.year] || DEFAULT_NISAB['2026'];
+          document.getElementById('nisabInput').value = String(state.nisab);
+          closeModal('nisabModal');
+          renderAll();
+          showToast(tr().toastNisabSaved(state.nisab));
+        });
+        document.getElementById('nisabSaveBtn').addEventListener('click', () => {
+          const val = parseFloat(document.getElementById('nisabInput').value);
+          if (!Number.isFinite(val) || val <= 0) {
+            showToast(tr().toastNisabInvalid, true);
+            return;
+          }
+          state.nisab = Math.round(val);
+          closeModal('nisabModal');
+          renderAll();
+          showToast(tr().toastNisabSaved(state.nisab));
+        });
+
+        // Butang Bayar Billplz (halang jika belum kira)
+        document.getElementById('billplzPayBtn').addEventListener('click', e => {
+          if (e.currentTarget.getAttribute('aria-disabled') === 'true') {
+            e.preventDefault();
+            showToast(tr().toastNeedCalcPay, true);
+          }
+        });
+
+        // Notifikasi mesra apabila membuka borang Skim Potongan Gaji Zakat UKM
+        document.getElementById('potonganGajiBtn').addEventListener('click', () => {
+          const calc = computeActive();
+          const monthly = (calc.isWajib && calc.zakat > 0 && state.activeType !== 'fitrah')
+            ? round2(calc.zakat / 12)
+            : 0;
+          showToast(tr().toastPotonganOpen(monthly));
+        });
+
+        document.getElementById('receiptPotonganBtn').addEventListener('click', () => {
+          showToast(tr().toastPotonganOpen(0));
+        });
+
+        // Salin Amaun
+        document.getElementById('copyAmountBtn').addEventListener('click', () => {
+          const calc = computeActive();
+          if (calc.zakat <= 0) {
+            showToast(tr().toastNoAmount, true);
+            return;
+          }
+          const plain = calc.zakat.toFixed(2);
+          copyToClipboardFallback(plain);
+          showToast(tr().toastCopied(plain));
+        });
+
+        // Tambah ke Senarai Gabungan
+        document.getElementById('addToCartBtn').addEventListener('click', () => {
+          const calc = computeActive();
+          if (!calc.isWajib || calc.zakat <= 0) {
+            showToast(tr().toastNoAmount, true);
+            return;
+          }
+          const typeName = tr().types[state.activeType];
+          state.cart.push({
+            type: state.activeType,
+            name: typeName,
+            year: state.year,
+            basisNote: calc.basisNote,
+            zakat: calc.zakat
+          });
+          renderCart();
+          showToast(tr().toastAddedCart(typeName, calc.zakat));
+        });
+
+        // Kosongkan Senarai Gabungan (modal pengesahan)
+        document.getElementById('cartClearBtn').addEventListener('click', () => openModal('confirmModal'));
+        document.getElementById('confirmModalClose').addEventListener('click', () => closeModal('confirmModal'));
+        document.getElementById('confirmCancelBtn').addEventListener('click', () => closeModal('confirmModal'));
+        document.getElementById('confirmOkBtn').addEventListener('click', () => {
+          state.cart = [];
+          closeModal('confirmModal');
+          renderCart();
+          showToast(tr().toastCartCleared);
+        });
+
+        // Pratonton Resit Tunggal
+        document.getElementById('previewReceiptBtn').addEventListener('click', () => {
+          const calc = computeActive();
+          state.lastReceiptSource = 'single';
+          const items = calc.zakat > 0 ? [{
+            type: state.activeType,
+            name: tr().types[state.activeType],
+            year: state.year,
+            basisNote: calc.basisNote,
+            zakat: calc.zakat
+          }] : [];
+          document.getElementById('receiptContent').innerHTML = buildReceiptHTML(items);
+          const rpBtn = document.getElementById('receiptPotonganBtn');
+          if (rpBtn) rpBtn.classList.toggle('hidden', state.activeType === 'fitrah' || !calc.isWajib || calc.zakat <= 0);
+          openModal('receiptModal');
+        });
+
+        // Pratonton Penyata Gabungan
+        document.getElementById('cartReceiptBtn').addEventListener('click', () => {
+          if (state.cart.length === 0) return;
+          state.lastReceiptSource = 'cart';
+          document.getElementById('receiptContent').innerHTML = buildReceiptHTML(state.cart);
+          const rpBtn = document.getElementById('receiptPotonganBtn');
+          if (rpBtn) rpBtn.classList.toggle('hidden', !state.cart.some(it => it.type !== 'fitrah' && it.zakat > 0));
+          openModal('receiptModal');
+        });
+
+        document.getElementById('receiptModalClose').addEventListener('click', () => closeModal('receiptModal'));
+        document.getElementById('receiptPrintBtn').addEventListener('click', () => window.print());
+
+        // Tutup modal bila klik di luar kad
+        ['nisabModal', 'infoModal', 'confirmModal', 'receiptModal'].forEach(id => {
+          const overlay = document.getElementById(id);
+          if (overlay) {
+            overlay.addEventListener('click', e => {
+              if (e.target === overlay) closeModal(id);
+            });
+          }
+        });
+      }
+
+      // ============================================================
+      // MULAKAN APLIKASI
+      // ============================================================
+      function initApp() {
+        try {
+          // Pastikan pautan Billplz dan Potongan Gaji sentiasa seragam
+          ['billplzPayBtn', 'cartPayAllBtn', 'receiptBillplzBtn'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.setAttribute('href', BILLPLZ_URL);
+          });
+          ['potonganGajiBtn', 'receiptPotonganBtn'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.setAttribute('href', POTONGAN_GAJI_URL);
+          });
+          applyLanguage();
+          syncBuffer();
+          bindEvents();
+          renderAll();
+        } catch (err) {
+          console.error('Ralat memulakan Kalkulator Zakat UKM:', err);
+          showToast('Berlaku ralat teknikal kecil. Sila muat semula halaman.', true);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
